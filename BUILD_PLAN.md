@@ -18,6 +18,68 @@ binary. The USD parsing runs in Hugging Face's Rust-to-WASM OpenUSD loader
 inside SugarBun's sandbox. The tools read only what they are granted, and the
 results come back as JSON.
 
+## What the scene actually contains
+
+I composed the full stage, with every payload loaded and instances expanded,
+using a throwaway inspection script in a scratch folder. None of it is committed
+or needed by readers. Here's what I found:
+
+- **Units and axes:** Z-up, 1 unit = 1 m. The floorplan is a 10×10 grid of
+  10 m tiles from (−100, −100) to (0, 0) (`warehouse:x_extent/y_extent`,
+  `warehouse:tile_dimension`).
+- **Zones:** the stage has five zones: `Loading_Zone`, `Unloading_Staging_Zone`,
+  `Sorting_Area`, `Transporter_Area` and `warehouse_floorplan` (walls and
+  lights). `additional_shelf_physics.usd` is *not* in the layer stack.
+- **Size:** about 112k prims including instance proxies, and 17k without them.
+  Most of the boxes sit inside **instanced** rack and pallet compositions, so
+  the analysis has to look inside instances.
+- **Forklifts: there are 8 on the floor, not 1.** There are three models, and
+  each has a mass in the CSV:
+
+  | Prim (shortened) | Model | Position (x, y) |
+  |---|---|---|
+  | `Loading_Zone/…m14_02/…/SM_Forklift_A01_Orange_02` | A01 Orange, 2,500 kg | (−15.1, −51.8) |
+  | `Unloading_Staging_Zone/…AdditionalStorage_B/…m14_01/…/SM_Forklift_A01_Orange_02` | A01 Orange | (−6.4, −86.6) |
+  | `…AdditionalStorage_B/…m01_01/SM_Forklift_C01_Red_02` | C01 Red, 3,000 kg | (−16.2, −78.8) |
+  | `…AdditionalStorage_B/Xform/SM_Forklift_B01_Red_01` | B01 Red, 3,000 kg | (−10.1, −97.0) |
+  | `…AdditionalStorage_B_03/…m01_01/SM_Forklift_C01_Red_02` | C01 Red | (−28.6, −50.1) |
+  | `…AdditionalStorage_B_03/…m14_01/…/SM_Forklift_A01_Orange_02` | A01 Orange | (−42.3, −73.8) |
+  | `Unloading_Staging_Zone/SM_Forklift_B01_Red_02` | B01 Red | (−31.6, −52.3) |
+  | `Unloading_Staging_Zone/composition_Truck_06/SM_Forklift_C01_Red_02` | C01 Red | (3.7, −86.3) |
+
+- **Box metadata: the stage at this revision has no per-box weight or contents
+  fields.** I scanned every spec in all 960 layers, including unselected
+  variants: `customData`, `assetInfo`, layer metadata and every attribute name.
+  There is no `physics:mass` (no `MassAPI`), and nothing named weight, contents,
+  SKU or product. What each box *does* carry:
+  - a semantic label, `semantics:labels:wikidata_qcode` (for example
+    `Q1395006`), plus `wikidata_class` on hand-manipulation props
+  - a SimReady material class, `omni:simready:nonvisual:base` (for example
+    `cardboard`)
+  - physics colliders (`physics:approximation = convexHull`)
+
+  **The weight comes from the dataset's CSV catalog.** It has a `mass` column
+  in kg, per asset type. Each placed prim is joined to its catalog row through
+  the asset file it references.
+- **Boxes placed in the warehouse:** 6,877 box instances of 134 box types
+  (labels `Cardboard Box` 5,367 and `Box` 797, plus other box-named assets).
+  The full count of massed instances is 10,351, which also includes crates,
+  buckets, pallets and so on.
+- **The heaviest box in the simulated warehouse:**
+  `sm_largecardboardboxe_a03` at **50 kg** (CSV mass). It's placed **4 times**,
+  all on `sm_rackcomposition_a16` racks at a height of 1.31 m:
+
+  | Prim | Position (x, y, z) |
+  |---|---|
+  | `/World/Loading_Zone/sm_rackcomposition_a16_03/sm_largecardboardboxe_a03_04` | (−15.7, −57.8, 1.31) |
+  | `/World/Sorting_Area/Warehouse_A_AdditionalStorage_B_01/Xform/sm_rackcomposition_a16_02/sm_largecardboardboxe_a03_04` | (−50.2, −51.3, 1.31) |
+  | `/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_rackcomposition_a16_01/sm_largecardboardboxe_a03_04` | (−7.8, −98.8, 1.31) |
+  | `/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_rackcomposition_a16_02/sm_largecardboardboxe_a03_04` | (−2.3, −91.2, 1.31) |
+
+  The next heaviest are `SM_Case_D01_Glossy_B` (15 kg, 2 placed) and
+  `sm_flatbox_b13_brown` (10 kg). **Because four boxes tie, we need a
+  tie-break rule** (Q2 below).
+
 ## What I found
 
 ### The dataset (`nvidia/PhysicalAI-SimReady-Warehouse-01`)
@@ -37,7 +99,11 @@ results come back as JSON.
 
 - Root stage: `physical_ai_simready_warehouse_01.usd`. It's 28 KB and pulls in
   `SubLayers/*_physics.usd` (floorplan, racks, loading zone, sorting area and
-  others), which payload the props.
+  others), which payload the props. Its full composition closure is **960
+  layers, 3.44 GB**, and it's committed as `data/manifest.txt`. About 30
+  references point to `omniverse://simready.ov.nvidia.com/…/physics_*.usda`
+  physics materials that aren't in the dataset and can't be resolved. They're
+  safe to skip.
 - `physical_ai_simready_warehouse_01.csv` is the asset catalog: 753 assets
   with `asset_name, relative_path, classification, label, q_code, mass,
   thumbnail_path`. 425 of them have a mass, and 173 look like boxes (`label` is
@@ -157,8 +223,9 @@ $(DATA)/.complete: data/manifest.txt
      from the root layer, calls `addLayer` and fetches each layer it names
      (`--allow-net=huggingface.co,us.aws.cdn.hf.co --max-body-mb=…`), then prints
      the path list as JSON. This is a nice second demo for the post ("SugarBun
-     found the 300 files you actually need"), and the Makefile writes it to
-     `manifest.txt`.
+     found the 960 of 8,804 files you actually need"), and the Makefile
+     writes it to `manifest.txt`. It must produce the same 960 paths as the
+     committed manifest.
 - Downloads can be resumed: a file that already exists and isn't empty is
   skipped. `make verify` checks the sizes against the manifest; we can add a
   sha256 column later if we want.
@@ -198,8 +265,14 @@ $(DATA)/.complete: data/manifest.txt
 - `stage.js`: opens the composed stage once and exposes:
   - `instances()`: every placed prim, with its prim path, the asset path it
     references, its world transform, its world-space AABB (from mesh positions,
-    or the authored `extent`), and its mass (`UsdPhysics.MassAPI`, or else the
-    CSV `mass` joined on `relative_path`) and semantic label.
+    or the authored `extent`), its mass and its semantic label (wikidata
+    Q-code). The mass is the CSV `mass`, joined on the referenced asset file's
+    name, because the stage authors no `MassAPI`. If a later dataset revision
+    adds `MassAPI` or a per-box metadata field, read that first and set
+    `mass_source` to `"stage"`. The traversal **must descend into instances**,
+    because most boxes live inside instanced rack compositions.
+  - `forklifts()`: the 8 forklift prims, with model, mass, position and heading
+    (taken from the world transform).
   - `footprint()`: the floor polygon, plus the obstacles (racks, walls, pallets)
     as 2D AABBs on the floor plane, with the up axis handled (Y-up vs Z-up is
     read from stage metadata).
@@ -210,13 +283,17 @@ $(DATA)/.complete: data/manifest.txt
 
 ### 5. The three sample scripts
 
-Each one is a SugarBun default export: JSON in, JSON out. They're invoked like
-this:
+Each one is a SugarBun default export: JSON in, JSON out. **The SugarBun code
+stays unchanged.** Memory, time and output limits are set per run with the
+CLI flags (`--memory-mb`, `--timeout-s`, `--max-stdout-bytes`,
+`--max-write-mb`). The Makefile keeps them in variables (`SB_MEMORY_MB ?=
+8192`, `SB_TIMEOUT_S ?= 900`, …), sized from the Milestone 0 measurement.
+They're invoked like this:
 
 ```sh
 sugarbun run scripts/<name>.ts \
   --allow-read=bin,data/warehouse --allow-write=out --max-write-mb=64 \
-  --memory-mb=4096 --timeout-s=300 --max-stdout-bytes=67108864 \
+  --memory-mb=8192 --timeout-s=900 --max-stdout-bytes=67108864 \
   --args '{"root":"data/warehouse/physical_ai_simready_warehouse_01.usd"}'
 ```
 
@@ -231,9 +308,13 @@ sugarbun run scripts/<name>.ts \
 - Rasterize the obstacles onto a 2D occupancy grid at 0.1 m resolution.
 - Inflate the obstacles by half the forklift width plus a margin. The defaults
   are 1.2 m wide and 0.3 m margin, and both can be changed with `--args`.
-- Start from a named start pose (a loading-dock prim if the stage has one,
-  otherwise a configurable `{x,y}`), and finish at an approach pose in
-  front of the box's rack face, so the forks point at it.
+- **The start is a real forklift prim in the stage.** By default it's the
+  forklift with the shortest safe route to the target box; `--args
+  '{"forklift":"<prim path>"}'` picks a specific one. The forklift's own
+  footprint is removed from the obstacle grid, and the other 7 forklifts stay in
+  as obstacles. The width defaults to the chosen model's AABB width.
+- Finish at an approach pose in front of the box's rack face, so the forks
+  point at it. The box is at 1.31 m, so the JSON also reports the lift height.
 - Run A* with 8-connectivity on the grid and add a clearance cost, so the route
   stays in the middle of aisles. Then smooth it with line-of-sight shortcutting.
 - Report "no safe path" honestly, and draw the blocking region if that's the
@@ -269,19 +350,24 @@ Contents:
 | # | Risk | Plan |
 |---|---|---|
 | R1 | PR #47 isn't merged or released yet, and its PR notes say the cgroup v2 suites were only proven in CI. | Build from the pinned PR head until it merges, then from the release. Scripts call `sugarbun.writeBytes("out/…", png, {mode: "overwrite"})`. Uncompressed PNGs are roughly W×H×4 bytes (about 16 MB at 2000×2000), so the scripts need `--max-write-mb=64`, or smaller images. The Makefile runs `mkdir -p out` first, because a grant on a directory that doesn't exist yet may be refused (check this in M0). |
-| R2 | Memory and time for the full scene. The loader keeps the layers in memory until `takeScene()`, and the viewer's own cap is 768 MiB of layers. | Measure first (Milestone 0). If it's too big, compose per `SubLayers/*` file and merge the results, or skip mesh reading and use authored `extent`s. Choose `--memory-mb` from the measurement. |
+| R2 | Memory and time for the full scene. It's 3.44 GB of layers, and the loader keeps the layers in memory until `takeScene()`, so the scene is about 4.5× over the viewer's 768 MiB `maxLayerBytes`. That cap is a viewer option and doesn't bind us. | Measure first (Milestone 0). If it's too big, compose per `SubLayers/*` file and merge the results, or skip mesh reading and use authored `extent`s. Choose `--memory-mb` from the measurement. |
 | R3 | Does `UsdScene.meta()` expose world transforms and physics for *instanced* payloads in enough detail for the AABBs? | Check in Milestone 0. The fallback is mesh positions per instance. |
 | R4 | The closure manifest could be wrong if variants select other layers. | `addLayer` already ignores unselected variants. Keep `data-full` as the escape hatch. |
-| R5 | A box's mass comes from the CSV, not the stage, if `MassAPI` isn't authored. | Prefer `MassAPI`, fall back to the CSV, and record `mass_source` in the output. |
+| R5 | **Confirmed:** the stage authors no mass and no per-box contents. The weight comes only from the CSV, per asset type. | Join on the referenced asset file. M0 must confirm that `UsdScene.meta()` (or the layer list from `addLayer`) tells us which asset file each prim came from. If it doesn't, match on the prim name prefix (for example `sm_largecardboardboxe_a03_04` → `sm_largecardboardboxe_a03_01_physics`). That's less robust but works for every box seen. If you meant a different dataset or revision that has per-box metadata, tell me and I'll re-pin. |
 | R6 | The license of the WASM's Rust dependencies. | Ship `THIRD_PARTY_LICENSES` unchanged, next to the MIT `LICENSE`. |
-| Q1 | Where does the forklift start? | Pick a dock or loading-zone prim from `SubLayers/loading_zone_physics.usd`. Confirm once we can see the map. |
-| Q2 | What counts as a "box"? | `label ∈ {Box, Cardboard Box}` plus asset names matching `box|case|carton`. We'll print the rule in the output. |
+| Q1 | Which of the 8 forklifts goes? | Default: the one with the shortest safe route to the chosen box. It can be overridden with `--args`. |
+| Q2 | Four 50 kg boxes tie for heaviest. Which one is "the" heaviest box? | Proposal: report all four, then pick the one the chosen forklift reaches by the shortest safe route. Alternative: a fixed, deterministic rule (lowest prim path). |
+| Q3 | What counts as a "box"? | CSV `label ∈ {Box, Cardboard Box}`, plus asset names matching `box|case|carton`. That's 6,877 instances. Print the rule in the output. |
 
 ## Milestones
 
 0. **Spike (½ day):** build sugarbun from PR #47 and, in SugarBun, load the WASM, compose the root stage from a
    local download and print the `meta()` keys, prim count, memory peak and
-   time. Also write a test PNG to `out/`. This settles R1–R3.
+   time. Also write a test PNG to `out/`, and check the per-prim asset
+   provenance needed for the CSV join. This settles R1–R3 and R5.
+   **Acceptance:** the SugarBun output must reproduce the facts in "What the
+   scene actually contains": 8 forklifts, 6,877 boxes, and the four 50 kg
+   boxes at the positions listed.
 1. **Data:** `make manifest`, `make data`, `make verify`, plus `.gitignore` for
    `data/` and `out/`.
 2. **bin/:** the bundle, the licenses and the credits README.
