@@ -71,9 +71,16 @@ results come back as JSON.
 
 ### SugarBun
 
-- `feat/allow_write` currently points at the **same commit as `main`**
-  (`e5fa765`), so no write API has been pushed yet. Today SugarBun can read
-  (`--allow-read`) but not write files. See risk R1.
+- File writes come from [esconsulting-io/sugarbun#47](https://github.com/esconsulting-io/sugarbun/pull/47)
+  (branch `feat/es-996-allow-write`, head `fe92c14`; open, all 62 CI checks
+  green, 2 skipped). It adds `--allow-write=PATH` and `--max-write-mb`
+  (default 16 MiB, max 1024), plus `sugarbun.writeBytes/writeText(path, data,
+  {mode: "create"|"overwrite"})`, `mkdir({recursive})`, `remove` and `rename`.
+  The parent process does every write after checking the grants, so the
+  worker's sandbox stays read-only. The limits are 1024 write operations per
+  run, and new files get mode 0644. Grants on `/`, `$HOME`, system directories
+  and parents of the current directory are refused, but `out/` inside the repo
+  is fine. The old `feat/allow_write` branch still equals `main`, so ignore it.
 - The defaults are too small for this scene: `--memory-mb=128`,
   `--timeout-s=30` and `--max-stdout-bytes=1 MiB`. We'll need to raise them;
   see R2.
@@ -176,7 +183,7 @@ $(DATA)/.complete: data/manifest.txt
 ### 3. Sugarbun binary
 
 - `make sugarbun` clones `esconsulting-io/sugarbun` at `SUGARBUN_REF ?=
-  feat/allow_write` into `.cache/` and runs `cargo build --locked --release -p
+  feat/es-996-allow-write` (PR #47; pin to `fe92c14` for reproducibility) into `.cache/` and runs `cargo build --locked --release -p
   sugarbun-cli`.
 - `SUGARBUN ?= $(shell command -v sugarbun || echo .cache/sugarbun/target/release/sugarbun)`
   lets readers who already have it skip the build.
@@ -208,7 +215,7 @@ this:
 
 ```sh
 sugarbun run scripts/<name>.ts \
-  --allow-read=bin,data/warehouse \
+  --allow-read=bin,data/warehouse --allow-write=out --max-write-mb=64 \
   --memory-mb=4096 --timeout-s=300 --max-stdout-bytes=67108864 \
   --args '{"root":"data/warehouse/physical_ai_simready_warehouse_01.usd"}'
 ```
@@ -261,7 +268,7 @@ Contents:
 
 | # | Risk | Plan |
 |---|---|---|
-| R1 | `feat/allow_write` has no write support yet, because it equals `main`. | Design the scripts to **return** their PNGs as base64 in the JSON, and have the Makefile decode them into `out/` with `base64 -d` (POSIX coreutils). When the write API lands, the scripts write with an `--allow-write=out` grant instead. It's a small switch in one helper. |
+| R1 | PR #47 isn't merged or released yet, and its PR notes say the cgroup v2 suites were only proven in CI. | Build from the pinned PR head until it merges, then from the release. Scripts call `sugarbun.writeBytes("out/…", png, {mode: "overwrite"})`. Uncompressed PNGs are roughly W×H×4 bytes (about 16 MB at 2000×2000), so the scripts need `--max-write-mb=64`, or smaller images. The Makefile runs `mkdir -p out` first, because a grant on a directory that doesn't exist yet may be refused (check this in M0). |
 | R2 | Memory and time for the full scene. The loader keeps the layers in memory until `takeScene()`, and the viewer's own cap is 768 MiB of layers. | Measure first (Milestone 0). If it's too big, compose per `SubLayers/*` file and merge the results, or skip mesh reading and use authored `extent`s. Choose `--memory-mb` from the measurement. |
 | R3 | Does `UsdScene.meta()` expose world transforms and physics for *instanced* payloads in enough detail for the AABBs? | Check in Milestone 0. The fallback is mesh positions per instance. |
 | R4 | The closure manifest could be wrong if variants select other layers. | `addLayer` already ignores unselected variants. Keep `data-full` as the escape hatch. |
@@ -272,9 +279,9 @@ Contents:
 
 ## Milestones
 
-0. **Spike (½ day):** in SugarBun, load the WASM, compose the root stage from a
+0. **Spike (½ day):** build sugarbun from PR #47 and, in SugarBun, load the WASM, compose the root stage from a
    local download and print the `meta()` keys, prim count, memory peak and
-   time. This settles R2 and R3.
+   time. Also write a test PNG to `out/`. This settles R1–R3.
 1. **Data:** `make manifest`, `make data`, `make verify`, plus `.gitignore` for
    `data/` and `out/`.
 2. **bin/:** the bundle, the licenses and the credits README.
