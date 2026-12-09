@@ -10,7 +10,9 @@ real OpenUSD warehouse by calling small JavaScript tools through SugarBun:
 
 1. "What boxes are stocked in this warehouse?" → a stock list.
 2. "Show me the heaviest box." → a floor map PNG and a close-up PNG.
-3. "How does a forklift get to it safely?" → a path PNG and a route summary.
+3. "Send a forklift to pick it up and bring it to the loading dock." → a route
+   PNG showing the chosen safe path *and the alternatives that were discarded*,
+   plus a route summary.
 
 The point to make is that nothing heavy gets installed. There's no Isaac Sim, no
 Python USD build and no HF CLI. You need `curl`, `make` and the `sugarbun`
@@ -77,8 +79,26 @@ or needed by readers. Here's what I found:
   | `/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_rackcomposition_a16_02/sm_largecardboardboxe_a03_04` | (−2.3, −91.2, 1.31) |
 
   The next heaviest are `SM_Case_D01_Glossy_B` (15 kg, 2 placed) and
-  `sm_flatbox_b13_brown` (10 kg). **Because four boxes tie, we need a
-  tie-break rule** (Q2 below).
+  `sm_flatbox_b13_brown` (10 kg). The four-way tie is settled by the route
+  planner: the box that gives the shortest safe forklift → box → dock trip
+  wins, and the other three are drawn as discarded candidates.
+- **The loading dock** is two truck bays in the east wall. Each has a docked
+  trailer modelled in the wall asset (`sm_wall_a01_truck*`), and the trailer
+  floor starts at x = 1.6:
+
+  | Bay | Wall prim | Trailer floor (x, y) |
+  |---|---|---|
+  | Dock 1 | `/World/warehouse_floorplan/wall_straight_27` | x 1.6–14.5, y −88.1 to −82.0 (centre y −85) |
+  | Dock 2 | `/World/warehouse_floorplan/wall_straight_28` | x 1.6–14.5, y −78.1 to −72.0 (centre y −75) |
+
+  Loads already being staged sit just inside the bays
+  (`Unloading_Staging_Zone/composition_Truck_01…07` and `WarehousePile_Truck_01`),
+  and one forklift (`composition_Truck_06/SM_Forklift_C01_Red_02`) is parked in
+  Dock 1's trailer mouth. Watch out for the name: the prim called
+  `/World/Loading_Zone` is a taped floor-staging area in the middle of the
+  building (x −35.7 to −13.6, y −58.7 to −37.9), *not* the dock. The drop
+  target is the dock threshold, a 1.5 m deep drop pose just inside the bay
+  at x ≈ 0. The bays are found by the `truckfloor` mesh, not hard-coded.
 
 ## What I found
 
@@ -301,24 +321,98 @@ sugarbun run scripts/<name>.ts \
 |---|---|---|
 | `stock-list.ts` | `make stock` | `out/stock-list.json` (+ `.csv`): one row per box *type* with count, unit mass, total mass, label, Q-code, and placements by zone (sublayer). A `boxes[]` array lists each instance with its prim path and position. |
 | `heaviest-box.ts` | `make heaviest` | `out/warehouse-map.png` (top-down, obstacles grey, boxes coloured by mass, the heaviest one ringed and labelled) and `out/heaviest-box.png` (orthographic close-up of that box and its neighbours, flat-shaded), plus JSON with its prim path, mass and position. |
-| `forklift-path.ts` | `make path` | `out/forklift-path.png`: the map with the route drawn, plus JSON with waypoints, length and minimum clearance. |
+| `forklift-route.ts` | `make route` | `out/forklift-route.png`: the chosen forklift → box → dock route plus the discarded alternatives (see below). `out/forklift-route.json` holds the waypoints for each leg, the length, the minimum clearance, the lift height, and the ranked list of every candidate with the reason it lost. |
 
-**How "safe path" is defined** (we spell this out in the post):
+**The route: forklift → heaviest box → loading dock**
 
-- Rasterize the obstacles onto a 2D occupancy grid at 0.1 m resolution.
-- Inflate the obstacles by half the forklift width plus a margin. The defaults
-  are 1.2 m wide and 0.3 m margin, and both can be changed with `--args`.
-- **The start is a real forklift prim in the stage.** By default it's the
-  forklift with the shortest safe route to the target box; `--args
-  '{"forklift":"<prim path>"}'` picks a specific one. The forklift's own
-  footprint is removed from the obstacle grid, and the other 7 forklifts stay in
-  as obstacles. The width defaults to the chosen model's AABB width.
-- Finish at an approach pose in front of the box's rack face, so the forks
-  point at it. The box is at 1.31 m, so the JSON also reports the lift height.
-- Run A* with 8-connectivity on the grid and add a clearance cost, so the route
-  stays in the middle of aisles. Then smooth it with line-of-sight shortcutting.
-- Report "no safe path" honestly, and draw the blocking region if that's the
-  case.
+The question is "pick up the heaviest box and bring it to the loading dock",
+and the script plans that whole trip.
+
+*The occupancy grid (what "safe" means, spelled out in the post):*
+
+- Project every collider-bearing prim that a forklift could hit (z from 0 to
+  2.2 m) onto a 2D grid at 0.1 m resolution. That covers racks, walls,
+  pallets, staged loads, conveyors and the 7 forklifts that aren't moving.
+  Floor tape and decals are ignored.
+- Make a distance transform of that grid. The planner needs the **clearance**
+  at every cell.
+- A cell is drivable if its clearance is at least half the forklift's width
+  plus a margin. The width comes from the chosen model's AABB, and the margin
+  defaults to 0.3 m (`--args`).
+- **The two legs use different rules.** On the empty leg (forklift → box) the
+  margin is 0.3 m. On the loaded leg (box → dock) the box sticks out past the
+  forks, so the footprint grows by the box's AABB and the margin rises to
+  0.5 m. Some aisles the empty truck can use are closed to the loaded truck,
+  and that's a good moment for the image.
+- The cost is length, plus a penalty for low clearance, plus a penalty for
+  each turn, so routes stay in the middle of aisles and don't zig-zag. Use A*
+  with 8-connectivity, then smooth the path with line-of-sight shortcutting
+  that never drops below the clearance floor.
+
+*The pick and drop poses:*
+
+- The **pick pose** is in front of the rack face the box is on, facing it,
+  standing back by the fork length. The JSON reports the lift height (1.31 m
+  for the 50 kg boxes).
+- The **drop pose** is the dock threshold of Dock 1 or Dock 2, just inside the
+  bay at x ≈ 0, facing +x into the trailer.
+
+*Choosing between candidates (this is where the discarded paths come from):*
+
+1. **Search all combinations:** 8 forklifts × 4 tied 50 kg boxes × 2 docks
+   = 64 trips. Each one is planned as two A* legs, and the shortest total safe
+   trip wins. A trip that can't be planned is kept, marked "no safe path" along
+   with where it got blocked.
+2. **Alternative routes for the winning trip:** run A* again 3–4 times,
+   penalising the cells already used each time, so the alternatives are
+   genuinely different (other aisles, not 10 cm shifts). Each one is scored
+   and loses on length or clearance.
+3. **A "too tight" route:** plan the same trip with *no* clearance margin. If
+   that route is shorter, draw it as rejected, with the pinch point marked and
+   its clearance shown (for example "0.42 m < 1.05 m required").
+
+**The image (`out/forklift-route.png`, about 2400×1600, RGB):**
+
+- **Base map:** top-down at about 20 px/m over the building
+  footprint (x −61 to 15, y −101 to −39). The floor is off-white with the 10 m
+  tile grid faint. Zones get a light tint and a label (Loading Zone, Sorting
+  Area, Unloading/Staging, Transporter Area, Metro Racks). Obstacles are a
+  mid-grey, and the safety-margin halo around them is a pale hatch, so you can
+  see where the truck can't go.
+- **The search footprint:** the cells A* expanded for the winning trip, drawn
+  as a very faint heat wash. It shows how the search spread before it
+  committed to a route.
+- **Discarded candidates:** each one is a thin, semi-transparent line, so
+  they recede and the chosen route stands out.
+  - The other forklift/box/dock trips are drawn in a cool grey. The best few
+    get a small rank number and their extra length ("#3 +18.4 m").
+  - The alternative routes for the winning trip are dashed in muted blue, with
+    a tag like "alt B +11.2 m" or "alt C min clr 0.9 m".
+  - The too-tight route is dashed red, with a ✕ and a callout at its pinch point.
+  - Trips with no safe path stop at the point where they're blocked, ending
+    in a red ✕.
+- **The chosen route** is drawn thick, with arrowheads along it.
+  - The empty leg (forklift → box) is solid teal, and the loaded leg (box →
+    dock) is solid amber, so the colour change marks the pick.
+  - Numbered waypoints follow the route.
+  - The icons are the forklift's start footprint, rotated to its heading; the
+    box (filled, with a "50 kg" tag and its lift height); and the dock bay
+    (trailer outline with a "DOCK 1" label).
+- **Context:** the other three 50 kg boxes are drawn as hollow squares, the
+  other 7 forklifts as hollow footprints, and the unused dock as a hollow bay.
+- **Side panel:** the chosen trip (forklift model, box prim, dock, length of
+  each leg, minimum clearance and where it occurs, lift height, and an
+  estimated time at 2.0 m/s empty and 1.5 m/s loaded), followed by a
+  "Discarded" table with the next 8 candidates and why each lost (longer,
+  tighter, or blocked). It finishes with a legend and a scale bar.
+- **How it's drawn:** everything goes through `lib/raster.js`, with
+  anti-aliased thick lines (Xiaolin Wu or a coverage-based method), dashed
+  strokes, alpha blending, arrowheads and a bitmap font. A 5×7 font scaled ×2
+  is fine for the labels and the panel. With uncompressed RGB, 2400×1600 comes
+  to about 11.5 MB, under `--max-write-mb=64`.
+
+A second, smaller image, `out/forklift-route-detail.png`, zooms in on the pick:
+the rack face, the box, the pick pose and the turning envelope.
 
 ### 6. Agent skill: `.agents/skills/sugarbun-executor/SKILL.md`
 
@@ -353,10 +447,10 @@ Contents:
 | R2 | Memory and time for the full scene. It's 3.44 GB of layers, and the loader keeps the layers in memory until `takeScene()`, so the scene is about 4.5× over the viewer's 768 MiB `maxLayerBytes`. That cap is a viewer option and doesn't bind us. | Measure first (Milestone 0). If it's too big, compose per `SubLayers/*` file and merge the results, or skip mesh reading and use authored `extent`s. Choose `--memory-mb` from the measurement. |
 | R3 | Does `UsdScene.meta()` expose world transforms and physics for *instanced* payloads in enough detail for the AABBs? | Check in Milestone 0. The fallback is mesh positions per instance. |
 | R4 | The closure manifest could be wrong if variants select other layers. | `addLayer` already ignores unselected variants. Keep `data-full` as the escape hatch. |
-| R5 | **Confirmed:** the stage authors no mass and no per-box contents. The weight comes only from the CSV, per asset type. | Join on the referenced asset file. M0 must confirm that `UsdScene.meta()` (or the layer list from `addLayer`) tells us which asset file each prim came from. If it doesn't, match on the prim name prefix (for example `sm_largecardboardboxe_a03_04` → `sm_largecardboardboxe_a03_01_physics`). That's less robust but works for every box seen. If you meant a different dataset or revision that has per-box metadata, tell me and I'll re-pin. |
+| R5 | The stage authors no mass. Weights come from the CSV, per asset type, which is what we want. | Join on the referenced asset file. M0 must confirm that `UsdScene.meta()` (or the layer list from `addLayer`) tells us which asset file each prim came from. If it doesn't, match on the prim name prefix (for example `sm_largecardboardboxe_a03_04` → `sm_largecardboardboxe_a03_01_physics`). That's less robust but works for every box seen.  |
 | R6 | The license of the WASM's Rust dependencies. | Ship `THIRD_PARTY_LICENSES` unchanged, next to the MIT `LICENSE`. |
-| Q1 | Which of the 8 forklifts goes? | Default: the one with the shortest safe route to the chosen box. It can be overridden with `--args`. |
-| Q2 | Four 50 kg boxes tie for heaviest. Which one is "the" heaviest box? | Proposal: report all four, then pick the one the chosen forklift reaches by the shortest safe route. Alternative: a fixed, deterministic rule (lowest prim path). |
+| Q1 | Which forklift, which box, which dock? | The search over all 64 trips decides. `--args` can force any of the three (`forklift`, `box`, `dock`), and the image still shows what was given up. |
+| Q2 | Four 50 kg boxes tie for heaviest. | The stock list and the heaviest-box output report all four. For the route, the trip search picks one, and the other three are drawn as discarded. For a stable choice, ties in total length break on the lowest prim path. |
 | Q3 | What counts as a "box"? | CSV `label ∈ {Box, Cardboard Box}`, plus asset names matching `box|case|carton`. That's 6,877 instances. Print the rule in the output. |
 
 ## Milestones
@@ -366,14 +460,14 @@ Contents:
    time. Also write a test PNG to `out/`, and check the per-prim asset
    provenance needed for the CSV join. This settles R1–R3 and R5.
    **Acceptance:** the SugarBun output must reproduce the facts in "What the
-   scene actually contains": 8 forklifts, 6,877 boxes, and the four 50 kg
-   boxes at the positions listed.
+   scene actually contains": 8 forklifts, 6,877 boxes, the four 50 kg
+   boxes at the positions listed, and the two dock bays.
 1. **Data:** `make manifest`, `make data`, `make verify`, plus `.gitignore` for
    `data/` and `out/`.
 2. **bin/:** the bundle, the licenses and the credits README.
 3. **lib/ + stock-list.**
 4. **heaviest-box** (map + close-up PNGs).
-5. **forklift-path.**
+5. **forklift-route:** start with the grid and distance transform, then the 64-trip search, alternatives and the too-tight route, then the image (iterating on how it looks).
 6. **The agent skill and the README.** Then do a dry run with GrokBot from a
    fresh clone.
 7. **Pre-release:** switch to the released SugarBun binary, re-pin all three
