@@ -193,7 +193,7 @@ or needed by readers. Here's what I found:
 ├── scripts/
 │   ├── stock-list.ts
 │   ├── heaviest-box.ts
-│   └── forklift-path.ts
+│   └── forklift-route.ts
 ├── out/                          # gitignored; JSON + PNG results
 └── .agents/skills/sugarbun-executor/
     ├── SKILL.md
