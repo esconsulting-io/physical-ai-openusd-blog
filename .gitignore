@@ -1,0 +1,10 @@
+# Dataset (CC-BY-4.0, ~3.4 GB): download with `make data`, never commit.
+data/warehouse/
+# Derived cache rebuilt by `make index`.
+out/cache/
+# SugarBun checkout/build made by `make sugarbun`.
+.cache/
+*.part
+node_modules/
+.DS_Store
+out/scratch/

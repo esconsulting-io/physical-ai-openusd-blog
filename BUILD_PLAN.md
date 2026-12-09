@@ -1,5 +1,23 @@
 # Build plan: OpenUSD warehouse analysis with SugarBun
 
+> **Status (2026-12-09): built.** Milestones M0–M4 are done: `make data` and
+> `make all` run end to end (about 3 minutes after the download) and the
+> outputs are committed in `out/`. See [README.md](README.md).
+>
+> Changes from the plan below, found while building:
+> - **Box count is 5,685, not 6,877.** The final rule excludes box sealing tape
+>   and names matching only "case" (labels Box / Cardboard Box, or names with
+>   box or carton). The four 50 kg heaviest boxes are unchanged.
+> - **Forklift choice:** all 8 forklifts × 4 boxes × 2 docks are planned; the
+>   winner is F2 (A01 Orange) → box B4 → Dock 1, 12.5 m. Only one genuinely
+>   different alternative route exists for the winner; the image also shows
+>   55 other safe trips, 8 blocked trips and the too-tight route.
+> - **Script arguments:** only the safety margins (`marginEmpty`,
+>   `marginLoaded`) can be overridden; forcing a forklift, box or dock is not
+>   implemented yet.
+> - **Listing the dataset** with SugarBun's `fetch` was dropped:
+>   `data/manifest-full.txt` is committed instead.
+
 This plan turns [PLAN.md](PLAN.md) into concrete work. It is based on a look at
 the dataset, the `usd-web-viewer` package and SugarBun on 2026-12-09.
 

@@ -1,0 +1,135 @@
+type,label,qcode,unit_mass_kg,count,total_mass_kg,Loading_Zone,Sorting_Area,Transporter_Area,Unloading_Staging_Zone,Warehouse_Metro_Racks
+SM_PrintersBox_A01_01,Cardboard Box,Q1395006,2,413,826,136,1,0,276,0
+SM_MultiDepthBox_A05_01,Cardboard Box,Q1395006,2.5,351,877.5,82,0,0,269,0
+SM_FlatBox_A13_01,Cardboard Box,Q1395006,2,336,672,72,0,0,264,0
+SM_MultiDepthBox_A08_01,Cardboard Box,Q1395006,2,270,540,74,0,0,196,0
+Cardbox_C2,Cardboard Box,Q1395006,1,270,270,0,0,0,1,269
+SM_FlatBox_A16_01,Cardboard Box,Q1395006,2,265,530,50,0,0,215,0
+sm_whitecorrugatedbox_b04_brown_01,Cardboard Box,Q1395006,1,265,265,0,0,265,0,0
+Cardbox_B2,Cardboard Box,Q1395006,1,257,257,0,0,0,3,254
+SM_MultiDepthBox_A03_01,Cardboard Box,Q1395006,1,225,225,63,0,0,162,0
+sm_officepaperpack_a02_lightgreen_01,Box,Q188075,1,202,202,0,0,202,0,0
+sm_officepaperpack_a01_blue_01,Box,Q188075,0.5,168,84,0,0,168,0,0
+sm_officepaperpack_a01_mint_01,Box,Q188075,0.2,166,33.2,0,0,166,0,0
+SM_LongBox_A10_01,Cardboard Box,Q1395006,0.5,138,69,0,1,0,137,0
+Cardbox_A3,Cardboard Box,Q1395006,1,137,137,0,0,0,2,135
+Cardbox_A2,Cardboard Box,Q1395006,1,136,136,0,0,0,0,136
+Cardbox_D2,Cardboard Box,Q1395006,0.5,119,59.5,0,0,0,0,119
+Cardbox_A1,Cardboard Box,Q1395006,1,115,115,0,0,0,3,112
+sm_printersbox_b02_brown_01,Cardboard Box,Q1395006,2,114,228,0,0,114,0,0
+sm_printersbox_b06_brown_01,Cardboard Box,Q1395006,0.5,109,54.5,0,0,37,72,0
+SM_FlatBox_A15_01,Cardboard Box,Q1395006,1.5,104,156,24,2,0,78,0
+Cardbox_D3,Cardboard Box,Q1395006,1,97,97,0,0,0,9,88
+Cardbox_C1,Cardboard Box,Q1395006,0.5,84,42,0,0,0,0,84
+Cardbox_C3,Cardboard Box,Q1395006,1.5,78,117,0,0,0,2,76
+Cardbox_B1,Cardboard Box,Q1395006,1,74,74,0,0,0,0,74
+Cardbox_D1,Cardboard Box,Q1395006,0.5,74,37,0,0,0,5,69
+sm_flatbox_b14_brown_01,Cardboard Box,Q1395006,0.5,56,28,4,0,0,52,0
+sm_whitecorrugatedbox_b04_white_01,Cardboard Box,Q1395006,0.5,49,24.5,1,1,45,2,0
+sm_flatbox_b12_brown_01,Cardboard Box,Q1395006,2,44,88,4,0,0,40,0
+sm_flatbox_b09_white_01,Cardboard Box,Q1395006,2.5,43,107.5,0,0,43,0,0
+Cardbox_B3,Cardboard Box,Q1395006,3.5,37,129.5,0,0,0,0,37
+sm_whitecorrugatedbox_b19_brown_01,Cardboard Box,Q1395006,2.5,36,90,0,0,0,36,0
+SM_PrintersBox_A10_01,Cardboard Box,Q1395006,2,35,70,7,1,0,27,0
+SM_CubeBox_A09_01,Cardboard Box,Q1395006,2.5,30,75,0,0,0,30,0
+sm_cardboardboxesfolded_a01_brown_01,Cardboard Box,Q1395006,0.5,28,14,0,14,0,14,0
+sm_cubebox_b04_brown_01,Cardboard Box,Q1395006,0.5,28,14,0,2,26,0,0
+sm_multidepthbox_b08_brown_01,Cardboard Box,Q1395006,2.5,27,67.5,2,3,0,22,0
+sm_printersbox_b02_white_01,Cardboard Box,Q1395006,1.5,26,39,0,0,26,0,0
+sm_whitecorrugatedbox_b28_brown_01,Cardboard Box,Q1395006,2.5,24,60,0,0,0,24,0
+SM_PrintersBox_A08_01,Cardboard Box,Q1395006,1.5,24,36,8,0,0,16,0
+SM_FlatBox_A14_01,Cardboard Box,Q1395006,0.5,24,12,0,0,0,24,0
+sm_printersbox_b04_white_01,Cardboard Box,Q1395006,1.5,21,31.5,0,0,0,21,0
+sm_officepaperbox_a01_darkgreen_01,Box,Q188075,0.5,21,10.5,0,0,21,0,0
+sm_officepaperpack_a01_gray_01,Box,Q188075,0.5,21,10.5,0,0,21,0,0
+SM_MultiDepthBox_A12_01,Cardboard Box,Q1395006,2.5,19,47.5,11,0,0,8,0
+sm_flatbox_b16_brown_01,Cardboard Box,Q1395006,1.5,17,25.5,0,3,2,12,0
+sm_flatbox_b13_brown_01,Cardboard Box,Q1395006,10,16,160,0,0,0,16,0
+sm_cardboardboxesfolded_a02_brown_01,Cardboard Box,Q1395006,2,16,32,0,6,0,10,0
+sm_whitecorrugatedbox_b21_brown_01,Cardboard Box,Q1395006,1,16,16,0,0,0,16,0
+SM_FlatBox_A12_01,Cardboard Box,Q1395006,1.5,15,22.5,0,0,0,15,0
+sm_cardboardboxopen_a05_01,Cardboard Box,Q1395006,0.5,14,7,0,0,14,0,0
+SM_CubeBox_A06_01,Cardboard Box,Q1395006,5,13,65,0,1,0,12,0
+sm_printersbox_b05_brown_01,Cardboard Box,Q1395006,1.5,13,19.5,0,1,0,12,0
+sm_multidepthbox_b07_brown_01,Cardboard Box,Q1395006,2.5,11,27.5,1,0,0,10,0
+sm_whitecorrugatedbox_b17_brown_01,Cardboard Box,Q1395006,2.5,11,27.5,2,3,0,6,0
+sm_printersbox_b04_brown_01,Cardboard Box,Q1395006,1.5,11,16.5,0,0,0,11,0
+SM_CubeBox_A07_01,Cardboard Box,Q1395006,3.5,10,35,0,0,0,10,0
+sm_flatbox_b10_white_01,Cardboard Box,Q1395006,2.5,10,25,0,2,4,4,0
+SM_LongBox_A05_01,Cardboard Box,Q1395006,2.5,9,22.5,0,3,4,2,0
+sm_cardboardboxesfolded_a05_brown_01,Cardboard Box,Q1395006,2.5,9,22.5,0,3,0,6,0
+sm_multidepthbox_b05_white_01,Cardboard Box,Q1395006,2.5,9,22.5,0,0,0,9,0
+sm_flatbox_b11_brown_01,Cardboard Box,Q1395006,2,9,18,0,0,1,8,0
+sm_whitecorrugatedbox_b35_brown_01,Cardboard Box,Q1395006,1.5,9,13.5,0,3,0,6,0
+sm_multidepthbox_b10_brown_01,Cardboard Box,Q1395006,1,9,9,2,0,0,7,0
+sm_whitecorrugatedbox_b25_white_01,Cardboard Box,Q1395006,1,8,8,0,0,0,8,0
+SM_LongBox_A02_01,Cardboard Box,Q1395006,5,7,35,0,3,2,2,0
+sm_printersbox_b01_brown_01,Cardboard Box,Q1395006,2.5,7,17.5,1,1,0,5,0
+SM_FlatBox_A02_01,Cardboard Box,Q1395006,1.5,7,10.5,0,3,2,2,0
+SM_FlatBox_A06_01,Cardboard Box,Q1395006,1,7,7,0,3,2,2,0
+SM_FlatBox_A05_01,Cardboard Box,Q1395006,0.5,7,3.5,0,3,2,2,0
+sm_cardboardboxopen_a01_01,Cardboard Box,Q1395006,0.5,7,3.5,0,2,5,0,0
+sm_flatbox_b10_brown_01,Cardboard Box,Q1395006,5,6,30,0,2,0,4,0
+SM_MultiDepthBox_A11_01,Cardboard Box,Q1395006,2.5,6,15,0,0,0,6,0
+sm_printersbox_b05_white_01,Cardboard Box,Q1395006,2.5,6,15,0,0,0,6,0
+SM_MultiDepthBox_A06_01,Cardboard Box,Q1395006,2,6,12,2,1,0,3,0
+SM_Case_E01_Glossy_A_01,Box,Q188075,2,6,12,0,0,0,6,0
+sm_flatbox_b09_brown_01,Cardboard Box,Q1395006,1.5,6,9,0,0,6,0,0
+SM_CubeBox_A10_01,Cardboard Box,Q1395006,1,6,6,2,0,0,4,0
+SM_WhiteCorrugatedBox_A30_01,Cardboard Box,Q1395006,1,6,6,0,2,0,4,0
+sm_whitecorrugatedbox_b26_white_01,Cardboard Box,Q1395006,1,6,6,0,2,0,4,0
+SM_MultiDepthBox_A09_01,Cardboard Box,Q1395006,1,6,6,0,0,0,6,0
+sm_whitecorrugatedbox_b13_brown_01,Cardboard Box,Q1395006,1,6,6,0,0,0,6,0
+SM_WhiteCorrugatedBox_A18_01,Cardboard Box,Q1395006,0.5,6,3,1,1,2,2,0
+SM_WhiteCorrugatedBox_A34_01,Cardboard Box,Q1395006,0.5,6,3,0,2,0,4,0
+SM_FlatBox_A09_01,Cardboard Box,Q1395006,0.5,6,3,0,0,0,6,0
+sm_whitecorrugatedbox_b08_brown_01,Cardboard Box,Q1395006,0.5,6,3,0,0,0,6,0
+sm_cardboardboxopen_a02_01,Cardboard Box,Q1395006,0.5,6,3,0,0,6,0,0
+sm_whitecorrugatedbox_b22_white_01,Cardboard Box,Q1395006,2,5,10,1,1,1,2,0
+sm_flatbox_b16_white_01,Cardboard Box,Q1395006,2,5,10,0,1,2,2,0
+SM_WhiteCorrugatedBox_A13_01,Cardboard Box,Q1395006,1.5,5,7.5,1,1,1,2,0
+sm_whitecorrugatedbox_b09_white_01,Cardboard Box,Q1395006,1,5,5,1,1,1,2,0
+SM_WhiteCorrugatedBox_A12_01,Cardboard Box,Q1395006,0.5,5,2.5,1,1,1,2,0
+sm_whitecorrugatedbox_b10_white_01,Cardboard Box,Q1395006,0.5,5,2.5,1,1,1,2,0
+SM_WhiteCorrugatedBox_A36_01,Cardboard Box,Q1395006,0.5,5,2.5,0,1,2,2,0
+sm_cardboardboxopen_a04_01,Cardboard Box,Q1395006,0.5,5,2.5,0,0,5,0,0
+sm_largecardboardboxe_a03_01,Cardboard Box,Q1395006,50,4,200,1,1,0,2,0
+sm_whitecorrugatedbox_b09_brown_01,Cardboard Box,Q1395006,5,4,20,1,1,0,2,0
+SM_MultiDepthBox_A04_01,Cardboard Box,Q1395006,5,4,20,1,1,0,2,0
+sm_cardboardboxesfolded_a04_brown_01,Cardboard Box,Q1395006,2.5,4,10,1,1,0,2,0
+sm_printersbox_b01_white_01,Cardboard Box,Q1395006,2.5,4,10,1,1,0,2,0
+sm_printersbox_b03_brown_01,Cardboard Box,Q1395006,2.5,4,10,1,1,0,2,0
+sm_printersbox_b07_brown_01,Cardboard Box,Q1395006,2,4,8,0,0,0,4,0
+SM_MultiDepthBox_A10_01,Cardboard Box,Q1395006,1,4,4,1,0,0,3,0
+SM_CubeBox_A08_01,Cardboard Box,Q1395006,1,4,4,1,1,0,2,0
+sm_whitecorrugatedbox_b10_brown_01,Cardboard Box,Q1395006,0.5,4,2,1,1,0,2,0
+sm_whitecorrugatedbox_b33_white_01,Cardboard Box,Q1395006,0.5,4,2,1,1,0,2,0
+SM_WhiteCorrugatedBox_A19_01,Cardboard Box,Q1395006,0.5,4,2,1,1,0,2,0
+sm_flatbox_b14_white_01,Cardboard Box,Q1395006,0.5,4,2,0,0,0,4,0
+sm_cardboardboxesfolded_a06_brown_01,Cardboard Box,Q1395006,2.5,3,7.5,0,1,0,2,0
+SM_LongBox_A03_01,Cardboard Box,Q1395006,1.5,3,4.5,0,1,0,2,0
+SM_LongBox_A11_01,Cardboard Box,Q1395006,1.5,3,4.5,0,1,0,2,0
+sm_whitecorrugatedbox_b19_white_01,Cardboard Box,Q1395006,1,3,3,0,1,0,2,0
+SM_LongBox_A01_01,Cardboard Box,Q1395006,0.5,3,1.5,0,1,0,2,0
+SM_LongBox_A08_01,Cardboard Box,Q1395006,0.5,3,1.5,0,1,0,2,0
+SM_LongBox_A12_01,Cardboard Box,Q1395006,0.5,3,1.5,0,1,0,2,0
+sm_cardboardboxesfolded_a02_white_01,Cardboard Box,Q1395006,0.5,3,1.5,0,1,0,2,0
+sm_officepaperpack_a02_black_01,Box,Q188075,0.5,3,1.5,0,2,1,0,0
+sm_cardboardboxopen_a03_01,Cardboard Box,Q1395006,0.5,3,1.5,0,0,3,0,0
+SM_Case_D01_Glossy_B_01,Box,Q188075,15,2,30,0,0,0,2,0
+SM_Case_C02_Glossy_A_01,Box,Q188075,10,2,20,0,0,0,2,0
+sm_flatbox_b15_brown_01,Cardboard Box,Q1395006,5,2,10,0,0,0,2,0
+sm_multidepthbox_b06_white_01,Cardboard Box,Q1395006,2.5,2,5,0,0,0,2,0
+SM_Case_A01_Glossy_B_01,Box,Q188075,2,2,4,0,0,0,2,0
+sm_whitecorrugatedbox_b20_brown_01,Cardboard Box,Q1395006,2,2,4,0,0,0,2,0
+sm_multidepthbox_b06_brown_01,Cardboard Box,Q1395006,2,2,4,0,0,0,2,0
+sm_largecardboardboxe_b02_01,Cardboard Box,Q1395006,2,2,4,0,0,2,0,0
+SM_FlatBox_A10_01,Cardboard Box,Q1395006,1.5,2,3,1,0,0,1,0
+SM_FlatBox_A07_01,Cardboard Box,Q1395006,1.5,2,3,0,0,0,2,0
+SM_WhiteCorrugatedBox_A09_01,Cardboard Box,Q1395006,0.5,2,1,0,0,2,0,0
+sm_stationery_markers_alcohol_box_a01_simready_01,marker_pen,Q493615,,2,0,0,0,2,0,0
+SM_BoxPicking_Table_B1,,,,2,0,0,0,2,0,0
+sm_cardboardboxesfolded_a03_brown_01,Cardboard Box,Q1395006,5,1,5,0,1,0,0,0
+sm_multidepthbox_b09_brown_01,Cardboard Box,Q1395006,2.5,1,2.5,0,0,0,1,0
+sm_cardboardboxesfolded_a03_white_01,Cardboard Box,Q1395006,2,1,2,0,1,0,0,0
+sm_cardboardboxopen_a06_01,Cardboard Box,Q1395006,0.5,1,0.5,0,0,1,0,0

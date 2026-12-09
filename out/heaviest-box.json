@@ -1,0 +1,98 @@
+{
+  "question": "What is the heaviest box in the simulated warehouse?",
+  "answer": "sm_largecardboardboxe_a03_01, 50 kg (catalog mass). 4 placed boxes of this type tie for heaviest.",
+  "massSource": "dataset CSV catalog (physical_ai_simready_warehouse_01.csv); the stage authors no UsdPhysics mass",
+  "heaviest": [
+    {
+      "id": "B1",
+      "path": "/World/Loading_Zone/sm_rackcomposition_a16_03/sm_largecardboardboxe_a03_04",
+      "asset": "sm_largecardboardboxe_a03_01_physics",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "mass": 50,
+      "zone": "Loading_Zone",
+      "center": [
+        -15.68,
+        -57.82,
+        1.65
+      ],
+      "shelfHeight": 1.31,
+      "size": [
+        1.24,
+        1.05,
+        0.68
+      ]
+    },
+    {
+      "id": "B2",
+      "path": "/World/Sorting_Area/Warehouse_A_AdditionalStorage_B_01/Xform/sm_rackcomposition_a16_02/sm_largecardboardboxe_a03_04",
+      "asset": "sm_largecardboardboxe_a03_01_physics",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "mass": 50,
+      "zone": "Sorting_Area",
+      "center": [
+        -50.18,
+        -51.31,
+        1.65
+      ],
+      "shelfHeight": 1.31,
+      "size": [
+        1.24,
+        1.06,
+        0.68
+      ]
+    },
+    {
+      "id": "B3",
+      "path": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_rackcomposition_a16_01/sm_largecardboardboxe_a03_04",
+      "asset": "sm_largecardboardboxe_a03_01_physics",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "mass": 50,
+      "zone": "Unloading_Staging_Zone",
+      "center": [
+        -7.84,
+        -98.79,
+        1.65
+      ],
+      "shelfHeight": 1.31,
+      "size": [
+        1.24,
+        1.05,
+        0.68
+      ]
+    },
+    {
+      "id": "B4",
+      "path": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_rackcomposition_a16_02/sm_largecardboardboxe_a03_04",
+      "asset": "sm_largecardboardboxe_a03_01_physics",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "mass": 50,
+      "zone": "Unloading_Staging_Zone",
+      "center": [
+        -2.26,
+        -91.15,
+        1.65
+      ],
+      "shelfHeight": 1.31,
+      "size": [
+        1.24,
+        1.05,
+        0.68
+      ]
+    }
+  ],
+  "closeUp": {
+    "box": "B4",
+    "path": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_rackcomposition_a16_02/sm_largecardboardboxe_a03_04",
+    "why": "the quickest of the tied boxes to deliver (see forklift-route)",
+    "meshes": 1529,
+    "triangles": 4978318
+  },
+  "images": [
+    "out/warehouse-map.png",
+    "out/heaviest-box.png"
+  ]
+}
