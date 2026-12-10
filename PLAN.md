@@ -1,7 +1,7 @@
 This repo is meant to support a blog post that we are using about OpenUSD and creating a workspace to work with OpenUSD using "SugarBun" I can't write the whole blog post now so I am just going to express a few goals that we have for this repo
 
 
-1. Create the workspace: Use Makefile to download the OpenUSD dataset https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01 
+1. Create the workspace: Use `python3 tools/download_data.py` (stdlib only) to download the OpenUSD dataset https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01 
 
 2. add a .agents/skills/sugarbun-executor/SKILL.md with resources of how to use sugarbun to call JS functions to analyze the OpenUSD case
 

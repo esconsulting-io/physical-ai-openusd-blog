@@ -13,8 +13,9 @@ sandboxed JavaScript runtime.
 make doctor
 ```
 
-If it fails: `make sugarbun` builds SugarBun, `make data` downloads the scene
-(about 3.4 GB), and `make index` builds the cached index the tools read.
+If it fails: `make sugarbun` builds SugarBun,
+`python3 tools/download_data.py scene` downloads the scene (about 3.4 GB),
+and `make index` builds the cached index the tools read.
 
 ## Rules
 
@@ -35,10 +36,11 @@ If it fails: `make sugarbun` builds SugarBun, `make data` downloads the scene
 
 | Path | What |
 |---|---|
-| `Makefile` | download, build, and every tool run with its grants |
+| `Makefile` | SugarBun build and every tool run with its grants |
+| `tools/download_data.py` | stdlib-only dataset downloader (`scene` / `catalog` / `full`) |
 | `scripts/` | the sample tools: `build-index`, `stock-list`, `heaviest-box`, `forklift-route`, `snapshot` |
 | `lib/` | shared code: stage loading, catalog, index, planner, drawing, PNG |
 | `bin/` | Hugging Face usd-web-viewer WASM and glue |
-| `data/manifest.txt` | the USD files `make data` fetches |
+| `data/manifest.txt` | the USD files `download_data.py scene` fetches |
 | `out/` | outputs (committed), `out/cache/` (not committed) |
 | `docs/wasm-memory.md` | how memory is spent, and how to keep 3D work under the limit |

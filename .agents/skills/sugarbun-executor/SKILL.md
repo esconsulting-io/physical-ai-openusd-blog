@@ -16,7 +16,7 @@ make doctor
 ```
 
 - SugarBun missing: `make sugarbun` (or the user sets `SUGARBUN=/path`).
-- Data missing: `make data` (3.4 GB, a few minutes).
+- Data missing: `python3 tools/download_data.py scene` (3.4 GB, a few minutes).
 - `out/cache/warehouse-index.json` missing: `make index` (about 2 minutes).
 
 In commands below, `$SUGARBUN` is the binary `make doctor` printed (usually

@@ -9,8 +9,9 @@ The agent writes small TypeScript tools and runs them in
 runtime. Each run can read only the folders it is granted and write only to
 `out/`. The USD parsing is done by Hugging Face's
 [usd-web-viewer](https://github.com/huggingface/huggingface.js/tree/main/packages/usd-web-viewer)
-WebAssembly module, bundled in [`bin/`](bin/README.md). No Python, no USD
-install and no Hugging Face CLI are needed.
+WebAssembly module, bundled in [`bin/`](bin/README.md). Dataset download uses
+Python's standard library only—no pip packages, no USD install, and no
+Hugging Face CLI.
 
 ## What it produces
 
@@ -42,7 +43,8 @@ racks 1.31 m up. A floor map, and a 3D close-up rendered from the USD meshes:
 
 ## Quick start
 
-You need `make`, `curl`, `git` and a Rust toolchain (`cargo`) to build SugarBun.
+You need `python3` (stdlib only), `git`, and a Rust toolchain (`cargo`) to
+build SugarBun. `make` is optional for the SugarBun tool targets.
 
 ```bash
 git clone https://github.com/esconsulting-io/physical-ai-openusd-blog.git
@@ -57,7 +59,7 @@ make sugarbun
 ```
 
 ```bash
-make data
+python3 tools/download_data.py scene
 ```
 
 ```bash
@@ -68,14 +70,16 @@ make all
   [esconsulting-io/sugarbun#47](https://github.com/esconsulting-io/sugarbun/pull/47)
   (the `--allow-write` grant) at a pinned commit. If you already have a
   `sugarbun` binary with `--allow-write`, skip this or pass `SUGARBUN=/path/to/sugarbun`.
-- `make data` downloads the 960 USD files the scene needs (about 3.4 GB) with
-  `curl`, listed in [`data/manifest.txt`](data/manifest.txt). `make data-full`
-  fetches all 8,804 files (14.4 GB); `make data-catalog` only the asset CSV.
+- `python3 tools/download_data.py scene` downloads the 960 USD files the scene
+  needs (about 3.4 GB), listed in [`data/manifest.txt`](data/manifest.txt).
+  Use `catalog` for only the asset CSV, `full` for all 8,804 files (14.4 GB),
+  or `verify` / `clean` as needed. No Hugging Face CLI and no pip packages.
 - `make all` composes the stage once into a cached floor index
   (`out/cache/`, about 2 minutes), then writes everything in `out/`
   (a few more minutes).
 
-`make help` lists every target, and `make doctor` checks your setup.
+`make help` lists every SugarBun target, and `make doctor` checks your setup.
+`python3 tools/download_data.py -h` lists download options.
 
 ## Using it with a coding agent
 
