@@ -1,0 +1,2027 @@
+{
+  "question": "What boxes are stocked in the warehouse?",
+  "boxes": 5685,
+  "types": 134,
+  "totalMass": 8331.7,
+  "massSource": "dataset CSV catalog",
+  "rule": "catalog label Box or Cardboard Box, or a box-like asset name; box sealing tape excluded",
+  "byZone": {
+    "Loading_Zone": 566,
+    "Sorting_Area": 104,
+    "Transporter_Area": 1213,
+    "Unloading_Staging_Zone": 2349,
+    "Warehouse_Metro_Racks": 1453
+  },
+  "rows": [
+    {
+      "type": "SM_PrintersBox_A01_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 413,
+      "totalMass": 826,
+      "byZone": {
+        "Loading_Zone": 136,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 276,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_MultiDepthBox_A05_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 351,
+      "totalMass": 877.5,
+      "byZone": {
+        "Loading_Zone": 82,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 269,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A13_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 336,
+      "totalMass": 672,
+      "byZone": {
+        "Loading_Zone": 72,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 264,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_MultiDepthBox_A08_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 270,
+      "totalMass": 540,
+      "byZone": {
+        "Loading_Zone": 74,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 196,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "Cardbox_C2",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 270,
+      "totalMass": 270,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 1,
+        "Warehouse_Metro_Racks": 269
+      }
+    },
+    {
+      "type": "SM_FlatBox_A16_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 265,
+      "totalMass": 530,
+      "byZone": {
+        "Loading_Zone": 50,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 215,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b04_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 265,
+      "totalMass": 265,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 265,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "Cardbox_B2",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 257,
+      "totalMass": 257,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 3,
+        "Warehouse_Metro_Racks": 254
+      }
+    },
+    {
+      "type": "SM_MultiDepthBox_A03_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 225,
+      "totalMass": 225,
+      "byZone": {
+        "Loading_Zone": 63,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 162,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_officepaperpack_a02_lightgreen_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 1,
+      "count": 202,
+      "totalMass": 202,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 202,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_officepaperpack_a01_blue_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 0.5,
+      "count": 168,
+      "totalMass": 84,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 168,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_officepaperpack_a01_mint_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 0.2,
+      "count": 166,
+      "totalMass": 33.2,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 166,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_LongBox_A10_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 138,
+      "totalMass": 69,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 137,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "Cardbox_A3",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 137,
+      "totalMass": 137,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 135
+      }
+    },
+    {
+      "type": "Cardbox_A2",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 136,
+      "totalMass": 136,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 136
+      }
+    },
+    {
+      "type": "Cardbox_D2",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 119,
+      "totalMass": 59.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 119
+      }
+    },
+    {
+      "type": "Cardbox_A1",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 115,
+      "totalMass": 115,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 3,
+        "Warehouse_Metro_Racks": 112
+      }
+    },
+    {
+      "type": "sm_printersbox_b02_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 114,
+      "totalMass": 228,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 114,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b06_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 109,
+      "totalMass": 54.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 37,
+        "Unloading_Staging_Zone": 72,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A15_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 104,
+      "totalMass": 156,
+      "byZone": {
+        "Loading_Zone": 24,
+        "Sorting_Area": 2,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 78,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "Cardbox_D3",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 97,
+      "totalMass": 97,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 9,
+        "Warehouse_Metro_Racks": 88
+      }
+    },
+    {
+      "type": "Cardbox_C1",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 84,
+      "totalMass": 42,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 84
+      }
+    },
+    {
+      "type": "Cardbox_C3",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 78,
+      "totalMass": 117,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 76
+      }
+    },
+    {
+      "type": "Cardbox_B1",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 74,
+      "totalMass": 74,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 74
+      }
+    },
+    {
+      "type": "Cardbox_D1",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 74,
+      "totalMass": 37,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 5,
+        "Warehouse_Metro_Racks": 69
+      }
+    },
+    {
+      "type": "sm_flatbox_b14_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 56,
+      "totalMass": 28,
+      "byZone": {
+        "Loading_Zone": 4,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 52,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b04_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 49,
+      "totalMass": 24.5,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 45,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b12_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 44,
+      "totalMass": 88,
+      "byZone": {
+        "Loading_Zone": 4,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 40,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b09_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 43,
+      "totalMass": 107.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 43,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "Cardbox_B3",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 3.5,
+      "count": 37,
+      "totalMass": 129.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 37
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b19_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 36,
+      "totalMass": 90,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 36,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_PrintersBox_A10_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 35,
+      "totalMass": 70,
+      "byZone": {
+        "Loading_Zone": 7,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 27,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_CubeBox_A09_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 30,
+      "totalMass": 75,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 30,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxesfolded_a01_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 28,
+      "totalMass": 14,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 14,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 14,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cubebox_b04_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 28,
+      "totalMass": 14,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 2,
+        "Transporter_Area": 26,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_multidepthbox_b08_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 27,
+      "totalMass": 67.5,
+      "byZone": {
+        "Loading_Zone": 2,
+        "Sorting_Area": 3,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 22,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b02_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 26,
+      "totalMass": 39,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 26,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b28_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 24,
+      "totalMass": 60,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 24,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_PrintersBox_A08_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 24,
+      "totalMass": 36,
+      "byZone": {
+        "Loading_Zone": 8,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 16,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A14_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 24,
+      "totalMass": 12,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 24,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b04_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 21,
+      "totalMass": 31.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 21,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_officepaperbox_a01_darkgreen_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 0.5,
+      "count": 21,
+      "totalMass": 10.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 21,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_officepaperpack_a01_gray_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 0.5,
+      "count": 21,
+      "totalMass": 10.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 21,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_MultiDepthBox_A12_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 19,
+      "totalMass": 47.5,
+      "byZone": {
+        "Loading_Zone": 11,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 8,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b16_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 17,
+      "totalMass": 25.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 3,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 12,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b13_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 10,
+      "count": 16,
+      "totalMass": 160,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 16,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxesfolded_a02_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 16,
+      "totalMass": 32,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 6,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 10,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b21_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 16,
+      "totalMass": 16,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 16,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A12_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 15,
+      "totalMass": 22.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 15,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxopen_a05_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 14,
+      "totalMass": 7,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 14,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_CubeBox_A06_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 5,
+      "count": 13,
+      "totalMass": 65,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 12,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b05_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 13,
+      "totalMass": 19.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 12,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_multidepthbox_b07_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 11,
+      "totalMass": 27.5,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 10,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b17_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 11,
+      "totalMass": 27.5,
+      "byZone": {
+        "Loading_Zone": 2,
+        "Sorting_Area": 3,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b04_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 11,
+      "totalMass": 16.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 11,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_CubeBox_A07_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 3.5,
+      "count": 10,
+      "totalMass": 35,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 10,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b10_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 10,
+      "totalMass": 25,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 2,
+        "Transporter_Area": 4,
+        "Unloading_Staging_Zone": 4,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_LongBox_A05_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 9,
+      "totalMass": 22.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 3,
+        "Transporter_Area": 4,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxesfolded_a05_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 9,
+      "totalMass": 22.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 3,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_multidepthbox_b05_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 9,
+      "totalMass": 22.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 9,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b11_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 9,
+      "totalMass": 18,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 1,
+        "Unloading_Staging_Zone": 8,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b35_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 9,
+      "totalMass": 13.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 3,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_multidepthbox_b10_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 9,
+      "totalMass": 9,
+      "byZone": {
+        "Loading_Zone": 2,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 7,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b25_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 8,
+      "totalMass": 8,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 8,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_LongBox_A02_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 5,
+      "count": 7,
+      "totalMass": 35,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 3,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b01_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 7,
+      "totalMass": 17.5,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 5,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A02_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 7,
+      "totalMass": 10.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 3,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A06_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 7,
+      "totalMass": 7,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 3,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A05_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 7,
+      "totalMass": 3.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 3,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxopen_a01_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 7,
+      "totalMass": 3.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 2,
+        "Transporter_Area": 5,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b10_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 5,
+      "count": 6,
+      "totalMass": 30,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 2,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 4,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_MultiDepthBox_A11_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 6,
+      "totalMass": 15,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b05_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 6,
+      "totalMass": 15,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_MultiDepthBox_A06_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 6,
+      "totalMass": 12,
+      "byZone": {
+        "Loading_Zone": 2,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 3,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_Case_E01_Glossy_A_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 2,
+      "count": 6,
+      "totalMass": 12,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b09_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 6,
+      "totalMass": 9,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 6,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_CubeBox_A10_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 6,
+      "totalMass": 6,
+      "byZone": {
+        "Loading_Zone": 2,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 4,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_WhiteCorrugatedBox_A30_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 6,
+      "totalMass": 6,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 2,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 4,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b26_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 6,
+      "totalMass": 6,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 2,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 4,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_MultiDepthBox_A09_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 6,
+      "totalMass": 6,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b13_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 6,
+      "totalMass": 6,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_WhiteCorrugatedBox_A18_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 6,
+      "totalMass": 3,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_WhiteCorrugatedBox_A34_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 6,
+      "totalMass": 3,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 2,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 4,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A09_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 6,
+      "totalMass": 3,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b08_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 6,
+      "totalMass": 3,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 6,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxopen_a02_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 6,
+      "totalMass": 3,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 6,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b22_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 5,
+      "totalMass": 10,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 1,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b16_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 5,
+      "totalMass": 10,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_WhiteCorrugatedBox_A13_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 5,
+      "totalMass": 7.5,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 1,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b09_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 5,
+      "totalMass": 5,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 1,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_WhiteCorrugatedBox_A12_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 5,
+      "totalMass": 2.5,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 1,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b10_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 5,
+      "totalMass": 2.5,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 1,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_WhiteCorrugatedBox_A36_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 5,
+      "totalMass": 2.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxopen_a04_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 5,
+      "totalMass": 2.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 5,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_largecardboardboxe_a03_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 50,
+      "count": 4,
+      "totalMass": 200,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b09_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 5,
+      "count": 4,
+      "totalMass": 20,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_MultiDepthBox_A04_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 5,
+      "count": 4,
+      "totalMass": 20,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxesfolded_a04_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 4,
+      "totalMass": 10,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b01_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 4,
+      "totalMass": 10,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b03_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 4,
+      "totalMass": 10,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_printersbox_b07_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 4,
+      "totalMass": 8,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 4,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_MultiDepthBox_A10_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 4,
+      "totalMass": 4,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 3,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_CubeBox_A08_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 4,
+      "totalMass": 4,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b10_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 4,
+      "totalMass": 2,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b33_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 4,
+      "totalMass": 2,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_WhiteCorrugatedBox_A19_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 4,
+      "totalMass": 2,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b14_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 4,
+      "totalMass": 2,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 4,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxesfolded_a06_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 3,
+      "totalMass": 7.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_LongBox_A03_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 3,
+      "totalMass": 4.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_LongBox_A11_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 3,
+      "totalMass": 4.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b19_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1,
+      "count": 3,
+      "totalMass": 3,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_LongBox_A01_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 3,
+      "totalMass": 1.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_LongBox_A08_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 3,
+      "totalMass": 1.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_LongBox_A12_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 3,
+      "totalMass": 1.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxesfolded_a02_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 3,
+      "totalMass": 1.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_officepaperpack_a02_black_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 0.5,
+      "count": 3,
+      "totalMass": 1.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 2,
+        "Transporter_Area": 1,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxopen_a03_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 3,
+      "totalMass": 1.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 3,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_Case_D01_Glossy_B_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 15,
+      "count": 2,
+      "totalMass": 30,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_Case_C02_Glossy_A_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 10,
+      "count": 2,
+      "totalMass": 20,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_flatbox_b15_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 5,
+      "count": 2,
+      "totalMass": 10,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_multidepthbox_b06_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 2,
+      "totalMass": 5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_Case_A01_Glossy_B_01",
+      "label": "Box",
+      "qcode": "Q188075",
+      "unitMass": 2,
+      "count": 2,
+      "totalMass": 4,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_whitecorrugatedbox_b20_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 2,
+      "totalMass": 4,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_multidepthbox_b06_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 2,
+      "totalMass": 4,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_largecardboardboxe_b02_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 2,
+      "totalMass": 4,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A10_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 2,
+      "totalMass": 3,
+      "byZone": {
+        "Loading_Zone": 1,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 1,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_FlatBox_A07_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 1.5,
+      "count": 2,
+      "totalMass": 3,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 2,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_WhiteCorrugatedBox_A09_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 2,
+      "totalMass": 1,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_stationery_markers_alcohol_box_a01_simready_01",
+      "label": "marker_pen",
+      "qcode": "Q493615",
+      "unitMass": null,
+      "count": 2,
+      "totalMass": 0,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "SM_BoxPicking_Table_B1",
+      "label": "",
+      "qcode": "",
+      "unitMass": null,
+      "count": 2,
+      "totalMass": 0,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 2,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxesfolded_a03_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 5,
+      "count": 1,
+      "totalMass": 5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_multidepthbox_b09_brown_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2.5,
+      "count": 1,
+      "totalMass": 2.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 1,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxesfolded_a03_white_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 2,
+      "count": 1,
+      "totalMass": 2,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 1,
+        "Transporter_Area": 0,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    },
+    {
+      "type": "sm_cardboardboxopen_a06_01",
+      "label": "Cardboard Box",
+      "qcode": "Q1395006",
+      "unitMass": 0.5,
+      "count": 1,
+      "totalMass": 0.5,
+      "byZone": {
+        "Loading_Zone": 0,
+        "Sorting_Area": 0,
+        "Transporter_Area": 1,
+        "Unloading_Staging_Zone": 0,
+        "Warehouse_Metro_Racks": 0
+      }
+    }
+  ]
+}

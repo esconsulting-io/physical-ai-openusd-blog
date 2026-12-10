@@ -1,0 +1,6 @@
+{
+  "name": "physical-ai-openusd-blog",
+  "private": true,
+  "type": "module",
+  "description": "SugarBun tools that let a coding agent analyze an OpenUSD warehouse. No npm install needed: package.json only marks the project root for sugarbun's bundler."
+}

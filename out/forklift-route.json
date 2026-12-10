@@ -1,0 +1,624 @@
+{
+  "question": "Pick up the heaviest box and bring it to the loading dock",
+  "chosen": {
+    "forklift": {
+      "id": "F2",
+      "path": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_warehousecomposition_m14_01/Forklift_Orange_Transform/SM_Forklift_A01_Orange_02",
+      "model": "SM_Forklift_A01_Orange_01",
+      "width": 0.823
+    },
+    "box": {
+      "id": "B4",
+      "path": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_rackcomposition_a16_02/sm_largecardboardboxe_a03_04",
+      "mass": 50,
+      "rack": "sm_rackcomposition_a16_02",
+      "liftHeight": 1.31,
+      "center": [
+        -2.26,
+        -91.15,
+        1.65
+      ]
+    },
+    "dock": {
+      "name": "Dock 1",
+      "path": "/World/warehouse_floorplan/wall_straight_27"
+    },
+    "emptyLeg": {
+      "length": 6.68,
+      "minClearance": 0.76,
+      "required": 0.71,
+      "seconds": 3.3,
+      "waypoints": [
+        [
+          -6.55,
+          -85.95
+        ],
+        [
+          -5.75,
+          -86.75
+        ],
+        [
+          -2.25,
+          -87.35
+        ],
+        [
+          -2.25,
+          -89.35
+        ]
+      ]
+    },
+    "loadedLeg": {
+      "length": 5.78,
+      "minClearance": 1.2,
+      "required": 1.12,
+      "seconds": 3.9,
+      "waypoints": [
+        [
+          -2.25,
+          -89.35
+        ],
+        [
+          -2.35,
+          -84.85
+        ],
+        [
+          -1.35,
+          -84.05
+        ]
+      ]
+    },
+    "length": 12.46,
+    "seconds": 7.2
+  },
+  "candidates": {
+    "trips": 64,
+    "safe": 56,
+    "blocked": [
+      {
+        "forklift": "F8",
+        "box": "B1",
+        "dock": "Dock 1",
+        "status": "blocked (empty leg)"
+      },
+      {
+        "forklift": "F8",
+        "box": "B1",
+        "dock": "Dock 2",
+        "status": "blocked (empty leg)"
+      },
+      {
+        "forklift": "F8",
+        "box": "B2",
+        "dock": "Dock 1",
+        "status": "blocked (empty leg)"
+      },
+      {
+        "forklift": "F8",
+        "box": "B2",
+        "dock": "Dock 2",
+        "status": "blocked (empty leg)"
+      },
+      {
+        "forklift": "F8",
+        "box": "B3",
+        "dock": "Dock 1",
+        "status": "blocked (empty leg)"
+      },
+      {
+        "forklift": "F8",
+        "box": "B3",
+        "dock": "Dock 2",
+        "status": "blocked (empty leg)"
+      },
+      {
+        "forklift": "F8",
+        "box": "B4",
+        "dock": "Dock 1",
+        "status": "blocked (empty leg)"
+      },
+      {
+        "forklift": "F8",
+        "box": "B4",
+        "dock": "Dock 2",
+        "status": "blocked (empty leg)"
+      }
+    ],
+    "ranked": [
+      {
+        "rank": 1,
+        "forklift": "F2",
+        "box": "B4",
+        "dock": "Dock 1",
+        "length": 12.46,
+        "cost": 20.83
+      },
+      {
+        "rank": 2,
+        "forklift": "F3",
+        "box": "B4",
+        "dock": "Dock 1",
+        "length": 25.01,
+        "cost": 31.37
+      },
+      {
+        "rank": 3,
+        "forklift": "F4",
+        "box": "B3",
+        "dock": "Dock 1",
+        "length": 22.29,
+        "cost": 33.47
+      },
+      {
+        "rank": 4,
+        "forklift": "F2",
+        "box": "B4",
+        "dock": "Dock 2",
+        "length": 23.62,
+        "cost": 34.5
+      },
+      {
+        "rank": 5,
+        "forklift": "F2",
+        "box": "B3",
+        "dock": "Dock 1",
+        "length": 28.44,
+        "cost": 38.86
+      },
+      {
+        "rank": 6,
+        "forklift": "F4",
+        "box": "B4",
+        "dock": "Dock 1",
+        "length": 29.76,
+        "cost": 39.82
+      },
+      {
+        "rank": 7,
+        "forklift": "F4",
+        "box": "B3",
+        "dock": "Dock 2",
+        "length": 27.1,
+        "cost": 39.98
+      },
+      {
+        "rank": 8,
+        "forklift": "F3",
+        "box": "B4",
+        "dock": "Dock 2",
+        "length": 36.24,
+        "cost": 45.36
+      },
+      {
+        "rank": 9,
+        "forklift": "F2",
+        "box": "B3",
+        "dock": "Dock 2",
+        "length": 33.38,
+        "cost": 45.4
+      },
+      {
+        "rank": 10,
+        "forklift": "F3",
+        "box": "B3",
+        "dock": "Dock 1",
+        "length": 38.79,
+        "cost": 49.22
+      },
+      {
+        "rank": 11,
+        "forklift": "F4",
+        "box": "B4",
+        "dock": "Dock 2",
+        "length": 40.91,
+        "cost": 53.48
+      },
+      {
+        "rank": 12,
+        "forklift": "F3",
+        "box": "B3",
+        "dock": "Dock 2",
+        "length": 43.59,
+        "cost": 56.11
+      },
+      {
+        "rank": 13,
+        "forklift": "F6",
+        "box": "B4",
+        "dock": "Dock 1",
+        "length": 59.34,
+        "cost": 70.82
+      },
+      {
+        "rank": 14,
+        "forklift": "F7",
+        "box": "B4",
+        "dock": "Dock 1",
+        "length": 59.58,
+        "cost": 72.58
+      },
+      {
+        "rank": 15,
+        "forklift": "F6",
+        "box": "B3",
+        "dock": "Dock 1",
+        "length": 65.3,
+        "cost": 81.41
+      },
+      {
+        "rank": 16,
+        "forklift": "F1",
+        "box": "B1",
+        "dock": "Dock 2",
+        "length": 62.78,
+        "cost": 83.96
+      },
+      {
+        "rank": 17,
+        "forklift": "F6",
+        "box": "B4",
+        "dock": "Dock 2",
+        "length": 70.49,
+        "cost": 84.49
+      },
+      {
+        "rank": 18,
+        "forklift": "F1",
+        "box": "B4",
+        "dock": "Dock 1",
+        "length": 71.56,
+        "cost": 85.44
+      },
+      {
+        "rank": 19,
+        "forklift": "F7",
+        "box": "B4",
+        "dock": "Dock 2",
+        "length": 70.73,
+        "cost": 86.24
+      },
+      {
+        "rank": 20,
+        "forklift": "F5",
+        "box": "B4",
+        "dock": "Dock 1",
+        "length": 67.68,
+        "cost": 87.34
+      },
+      {
+        "rank": 21,
+        "forklift": "F1",
+        "box": "B1",
+        "dock": "Dock 1",
+        "length": 66.49,
+        "cost": 87.69
+      },
+      {
+        "rank": 22,
+        "forklift": "F6",
+        "box": "B3",
+        "dock": "Dock 2",
+        "length": 70.1,
+        "cost": 87.92
+      },
+      {
+        "rank": 23,
+        "forklift": "F7",
+        "box": "B3",
+        "dock": "Dock 1",
+        "length": 74.78,
+        "cost": 91.36
+      },
+      {
+        "rank": 24,
+        "forklift": "F7",
+        "box": "B1",
+        "dock": "Dock 2",
+        "length": 74.75,
+        "cost": 94.29
+      },
+      {
+        "rank": 25,
+        "forklift": "F7",
+        "box": "B3",
+        "dock": "Dock 2",
+        "length": 79.59,
+        "cost": 97.87
+      },
+      {
+        "rank": 26,
+        "forklift": "F7",
+        "box": "B1",
+        "dock": "Dock 1",
+        "length": 78.45,
+        "cost": 98.02
+      },
+      {
+        "rank": 27,
+        "forklift": "F5",
+        "box": "B1",
+        "dock": "Dock 2",
+        "length": 73.44,
+        "cost": 98.07
+      },
+      {
+        "rank": 28,
+        "forklift": "F1",
+        "box": "B4",
+        "dock": "Dock 2",
+        "length": 82.71,
+        "cost": 99.11
+      },
+      {
+        "rank": 29,
+        "forklift": "F7",
+        "box": "B2",
+        "dock": "Dock 2",
+        "length": 79.8,
+        "cost": 99.69
+      },
+      {
+        "rank": 30,
+        "forklift": "F5",
+        "box": "B4",
+        "dock": "Dock 2",
+        "length": 78.91,
+        "cost": 101.33
+      },
+      {
+        "rank": 31,
+        "forklift": "F5",
+        "box": "B1",
+        "dock": "Dock 1",
+        "length": 77.16,
+        "cost": 101.86
+      },
+      {
+        "rank": 32,
+        "forklift": "F7",
+        "box": "B2",
+        "dock": "Dock 1",
+        "length": 84.02,
+        "cost": 103.42
+      },
+      {
+        "rank": 33,
+        "forklift": "F1",
+        "box": "B3",
+        "dock": "Dock 1",
+        "length": 86.75,
+        "cost": 104.26
+      },
+      {
+        "rank": 34,
+        "forklift": "F5",
+        "box": "B2",
+        "dock": "Dock 2",
+        "length": 84.09,
+        "cost": 107.23
+      },
+      {
+        "rank": 35,
+        "forklift": "F5",
+        "box": "B3",
+        "dock": "Dock 1",
+        "length": 83.03,
+        "cost": 107.42
+      },
+      {
+        "rank": 36,
+        "forklift": "F6",
+        "box": "B2",
+        "dock": "Dock 2",
+        "length": 86.83,
+        "cost": 110.71
+      },
+      {
+        "rank": 37,
+        "forklift": "F1",
+        "box": "B3",
+        "dock": "Dock 2",
+        "length": 91.56,
+        "cost": 110.77
+      },
+      {
+        "rank": 38,
+        "forklift": "F5",
+        "box": "B2",
+        "dock": "Dock 1",
+        "length": 87.76,
+        "cost": 111.03
+      },
+      {
+        "rank": 39,
+        "forklift": "F5",
+        "box": "B3",
+        "dock": "Dock 2",
+        "length": 87.83,
+        "cost": 114.31
+      },
+      {
+        "rank": 40,
+        "forklift": "F6",
+        "box": "B2",
+        "dock": "Dock 1",
+        "length": 91.05,
+        "cost": 114.45
+      },
+      {
+        "rank": 41,
+        "forklift": "F6",
+        "box": "B1",
+        "dock": "Dock 2",
+        "length": 94.08,
+        "cost": 117.36
+      },
+      {
+        "rank": 42,
+        "forklift": "F1",
+        "box": "B2",
+        "dock": "Dock 2",
+        "length": 96.44,
+        "cost": 118.34
+      },
+      {
+        "rank": 43,
+        "forklift": "F6",
+        "box": "B1",
+        "dock": "Dock 1",
+        "length": 97.78,
+        "cost": 121.09
+      },
+      {
+        "rank": 44,
+        "forklift": "F1",
+        "box": "B2",
+        "dock": "Dock 1",
+        "length": 100.66,
+        "cost": 122.07
+      },
+      {
+        "rank": 45,
+        "forklift": "F3",
+        "box": "B1",
+        "dock": "Dock 2",
+        "length": 106.18,
+        "cost": 137.46
+      },
+      {
+        "rank": 46,
+        "forklift": "F3",
+        "box": "B2",
+        "dock": "Dock 2",
+        "length": 109.71,
+        "cost": 141.06
+      },
+      {
+        "rank": 47,
+        "forklift": "F3",
+        "box": "B1",
+        "dock": "Dock 1",
+        "length": 109.92,
+        "cost": 141.15
+      },
+      {
+        "rank": 48,
+        "forklift": "F2",
+        "box": "B1",
+        "dock": "Dock 2",
+        "length": 115.48,
+        "cost": 144
+      },
+      {
+        "rank": 49,
+        "forklift": "F3",
+        "box": "B2",
+        "dock": "Dock 1",
+        "length": 113.38,
+        "cost": 144.74
+      },
+      {
+        "rank": 50,
+        "forklift": "F2",
+        "box": "B1",
+        "dock": "Dock 1",
+        "length": 119.19,
+        "cost": 147.74
+      },
+      {
+        "rank": 51,
+        "forklift": "F2",
+        "box": "B2",
+        "dock": "Dock 2",
+        "length": 120.67,
+        "cost": 148.68
+      },
+      {
+        "rank": 52,
+        "forklift": "F2",
+        "box": "B2",
+        "dock": "Dock 1",
+        "length": 124.89,
+        "cost": 152.42
+      },
+      {
+        "rank": 53,
+        "forklift": "F4",
+        "box": "B2",
+        "dock": "Dock 2",
+        "length": 127.04,
+        "cost": 155.61
+      },
+      {
+        "rank": 54,
+        "forklift": "F4",
+        "box": "B1",
+        "dock": "Dock 2",
+        "length": 127.77,
+        "cost": 156.18
+      },
+      {
+        "rank": 55,
+        "forklift": "F4",
+        "box": "B2",
+        "dock": "Dock 1",
+        "length": 131.26,
+        "cost": 159.34
+      },
+      {
+        "rank": 56,
+        "forklift": "F4",
+        "box": "B1",
+        "dock": "Dock 1",
+        "length": 131.48,
+        "cost": 159.92
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "name": "alt B",
+      "length": 15.31,
+      "minClearance": 0.72,
+      "reason": "+2.8 m longer"
+    }
+  ],
+  "tooTight": {
+    "length": 10.88,
+    "saves": 1.58,
+    "reason": "0.22 m clearance < 0.71 m needed",
+    "pinch": [
+      -3.75,
+      -87.85
+    ],
+    "leg": "empty"
+  },
+  "ids": {
+    "forklifts": {
+      "F1": "/World/Loading_Zone/sm_warehousecomposition_m14_02/Forklift_Orange_Transform/SM_Forklift_A01_Orange_02",
+      "F2": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_warehousecomposition_m14_01/Forklift_Orange_Transform/SM_Forklift_A01_Orange_02",
+      "F3": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_warehousecomposition_m01_01/SM_Forklift_C01_Red_02",
+      "F4": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/SM_Forklift_B01_Red_01",
+      "F5": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B_03/Xform/sm_warehousecomposition_m01_01/SM_Forklift_C01_Red_02",
+      "F6": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B_03/Xform/sm_warehousecomposition_m14_01/Forklift_Orange_Transform/SM_Forklift_A01_Orange_02",
+      "F7": "/World/Unloading_Staging_Zone/SM_Forklift_B01_Red_02",
+      "F8": "/World/Unloading_Staging_Zone/composition_Truck_06/SM_Forklift_C01_Red_02"
+    },
+    "boxes": {
+      "B1": "/World/Loading_Zone/sm_rackcomposition_a16_03/sm_largecardboardboxe_a03_04",
+      "B2": "/World/Sorting_Area/Warehouse_A_AdditionalStorage_B_01/Xform/sm_rackcomposition_a16_02/sm_largecardboardboxe_a03_04",
+      "B3": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_rackcomposition_a16_01/sm_largecardboardboxe_a03_04",
+      "B4": "/World/Unloading_Staging_Zone/Warehouse_A_AdditionalStorage_B/Xform/sm_rackcomposition_a16_02/sm_largecardboardboxe_a03_04"
+    }
+  },
+  "settings": {
+    "marginEmpty": 0.3,
+    "marginLoaded": 0.5,
+    "speedEmpty": 2,
+    "speedLoaded": 1.5,
+    "alternatives": 3
+  },
+  "images": [
+    "out/forklift-route.png",
+    "out/forklift-route-detail.png"
+  ]
+}
