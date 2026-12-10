@@ -39,6 +39,16 @@ What this shows:
   every layer is read into a JS `Uint8Array` and then copied into WASM by the
   glue, and those 3.4 GB of JS copies are garbage the collector reclaims late.
 
+## The repo's tools after the change
+
+| Tool | Peak | Time | Output |
+|---|--:|--:|---|
+| `make snapshot` (full scene) | 3.6 GB | 64 s | new |
+| `make heaviest` (map + close-up) | 3.1 GB | 47 s (was about 2 min) | byte-identical PNG and JSON |
+| `make index` | 3.5 GB | 45 s | identical index (only the timing field differs) |
+
+All run inside the Makefile's `--memory-mb=8192`.
+
 ## What changed in this repo
 
 - `lib/stage.js` `withMesh` / `forEachGeometry`: the bundled glue's

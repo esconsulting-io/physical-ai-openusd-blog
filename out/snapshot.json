@@ -1,0 +1,24 @@
+{
+  "image": "out/snapshot.png",
+  "camera": {
+    "eye": [
+      -3,
+      -42,
+      7.5
+    ],
+    "target": [
+      -32,
+      -74,
+      0.5
+    ],
+    "fov": 62,
+    "w": 1600,
+    "h": 1000
+  },
+  "instances": 27389,
+  "culledInstances": 2812,
+  "triangles": 153637826,
+  "composeSeconds": 21.823,
+  "seconds": 64.055,
+  "wasmMB": 2315
+}

@@ -52,16 +52,29 @@ index `j * grid.w + i`.
 ## Composing the stage (only when you need meshes)
 
 ```ts
-import { composeStage, forEachGeometry, xform } from "../../lib/stage.js";
+import { composeStage, forEachGeometry, withMesh } from "../../lib/stage.js";
+import { camera, createRenderer } from "../../lib/render3d.js";
 const { scene, meta, stats } = composeStage("physical_ai_simready_warehouse_01.usd");
 // meta: { upAxis, metersPerUnit, bounds, geometryCount,
 //         instances: [{ path, geometry, matrix /* column-major 4x4 */, material }],
 //         labels: [{ path, taxonomy, values }], physics, materials, variantSelections, warnings }
-forEachGeometry(scene, meta, (g, positions, indices, info) => { /* local-space mesh g */ });
+const R = createRenderer(camera(eye, target, 60, 1600, 1000));
+forEachGeometry(scene, meta, (g, positions, indices, info) => {
+  // positions/indices are views of WASM memory: valid only in this callback,
+  // and call no other scene method here. info.bounds is the local box.
+  R.drawMesh(positions, indices, instancesOf(g), info.bounds);
+}, { only: setOfWantedGeometries });   // optional
+R.finish(canvas);
 ```
 
+`withMesh(scene, g, fn)` reads a single mesh the same way.
+`scripts/snapshot.ts` is the complete example.
+
 Run with `--allow-read=bin,data/warehouse --max-body-mb=256 --memory-mb=8192 --timeout-s=900`.
-Composition takes about 30 s and 2.3 GB of WASM memory. Seven `omniverse://`
+Composition takes about 25 s, peaks at about 3.6 GB and leaves 2.3 GB of WASM
+memory (2.0 GB of it the composed scene). Streaming as above, a full-scene
+render stays at that peak; collecting meshes or allocating per triangle does
+not (see `docs/wasm-memory.md`). Seven `omniverse://`
 physics-material layers are unavailable offline; that is expected.
 
 ## Catalog CSV

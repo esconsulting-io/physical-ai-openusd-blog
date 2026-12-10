@@ -25,7 +25,7 @@ If it fails: `make sugarbun` builds SugarBun, `make data` downloads the scene
 - Prefer the cached index (`out/cache/warehouse-index.json`, via
   `loadIndex()` in `lib/index.js`) over recomposing the stage: it loads in
   seconds instead of minutes. Only compose the stage when you need mesh
-  geometry (see `scripts/heaviest-box.ts`).
+  geometry, and then stream meshes (see `scripts/snapshot.ts`).
 - Look at the PNGs you make before you report them.
 - Masses come from the dataset's CSV catalog. Say so when you quote them.
 - Never commit `data/warehouse/` (CC-BY-4.0 dataset) or `out/cache/`.
@@ -36,8 +36,9 @@ If it fails: `make sugarbun` builds SugarBun, `make data` downloads the scene
 | Path | What |
 |---|---|
 | `Makefile` | download, build, and every tool run with its grants |
-| `scripts/` | the sample tools: `build-index`, `stock-list`, `heaviest-box`, `forklift-route` |
+| `scripts/` | the sample tools: `build-index`, `stock-list`, `heaviest-box`, `forklift-route`, `snapshot` |
 | `lib/` | shared code: stage loading, catalog, index, planner, drawing, PNG |
 | `bin/` | Hugging Face usd-web-viewer WASM and glue |
 | `data/manifest.txt` | the USD files `make data` fetches |
 | `out/` | outputs (committed), `out/cache/` (not committed) |
+| `docs/wasm-memory.md` | how memory is spent, and how to keep 3D work under the limit |

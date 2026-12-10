@@ -177,7 +177,7 @@ function drawCloseUp(index: any, target: any, plan: any, dataDir: string, id: st
     wanted.get(inst.geometry)!.push({ inst, asset: a });
   }
   // Draw each mesh as it is read (zero-copy views of WASM memory), then drop it.
-  const R = createRenderer(cam, { highlight: 1, fogStart: 7, fogEnd: 24 });
+  const renderer = createRenderer(cam, { highlight: 1, fogStart: 7, fogEnd: 24 });
   let meshCount = 0;
   for (const [g, list] of wanted) withMesh(scene, g, (positions, indices, info) => {
     const draw: any[] = [];
@@ -194,13 +194,13 @@ function drawCloseUp(index: any, target: any, plan: any, dataDir: string, id: st
       draw.push({ matrix: m, color: asset?.path === target.path ? hex("#f0a020") : assetColor(asset), id: asset?.path === target.path ? 1 : 0 });
     }
     meshCount += draw.length;
-    if (draw.length) R.drawMesh(positions, indices, draw);
+    if (draw.length) renderer.drawMesh(positions, indices, draw);
   }, { maxTriangles: 2_000_000 });
   scene.finish();
   scene.free();
 
   const c = new Canvas(W, H, [250, 249, 245]);
-  const { triangles, project } = R.finish(c);
+  const { triangles, project } = renderer.finish(c);
   // Callout on the box.
   const p = project([bx, by, target.aabb[5]]);
   if (p) {
