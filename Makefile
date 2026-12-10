@@ -41,12 +41,12 @@ ARGS ?=
 RUNARGS = $(if $(ARGS),--args '$(ARGS)')
 
 .PHONY: help all data data-catalog data-full verify clean-data sugarbun doctor \
-        index stock heaviest route clean
+        index stock heaviest route snapshot clean
 
 help:
 	@sed -n 's/^\([a-z-]*\):.*## \(.*\)/  make \1\t\2/p' $(MAKEFILE_LIST) | expand -t 22
 
-all: stock heaviest route ## index the scene and write every output to out/
+all: stock heaviest route snapshot ## index the scene and write every output to out/
 
 # ---- download --------------------------------------------------------------
 data: data-catalog ## download the USD files the warehouse scene needs (~3.4 GB)
@@ -101,6 +101,9 @@ heaviest: $(INDEX) ## find the heaviest box -> out/warehouse-map.png, out/heavie
 
 route: $(INDEX) ## safe forklift route, box to dock -> out/forklift-route*.png
 	$(SUGARBUN) run scripts/forklift-route.ts $(RUNARGS) $(CACHE) $(WRITE) $(SMALL)
+
+snapshot: $(INDEX) ## full-scene 3D picture from any camera -> out/snapshot.png
+	$(SUGARBUN) run scripts/snapshot.ts $(RUNARGS) $(SCENE),out/cache $(WRITE) $(BIG)
 
 clean: ## delete the index cache (outputs in out/ are kept)
 	rm -r -f -- out/cache

@@ -7,12 +7,12 @@
 // Masses come from the dataset's CSV catalog (the stage authors none). Four
 // boxes tie at 50 kg; the close-up shows the one the forklift route picks
 // (the quickest of the four to deliver), and the map rings all four.
-import { loadIndex, centerOf, ROOT_LAYER } from "../lib/index.js";
+import { loadIndex, centerOf, ROOT_LAYER, assetLookup } from "../lib/index.js";
 import { heaviestBoxes, planTrips } from "../lib/trip.js";
-import { composeStage } from "../lib/stage.js";
+import { composeStage, withMesh } from "../lib/stage.js";
 import { Canvas, hex, mix } from "../lib/raster.js";
 import { encodePNG } from "../lib/png.js";
-import { camera, render } from "../lib/render3d.js";
+import { camera, createRenderer, assetColor } from "../lib/render3d.js";
 import { makeView, drawBaseMap, aabbPx, rectPx, scaleBar, northArrow, PALETTE as P } from "../lib/map.js";
 import { writeFile, writeJson, round } from "../lib/util.js";
 
@@ -150,16 +150,6 @@ function drawMassMap(index: any, heaviest: any[], target: any, ids: Map<string, 
 }
 
 /** Colour for a mesh by what it belongs to. */
-function meshColor(asset: any) {
-  if (!asset) return hex("#9aa1a8");
-  if (asset.box) return asset.mass >= 10 ? hex("#b8834b") : hex("#d4ad7a");
-  if (asset.kind === "rack") return hex("#4f74a8");
-  if (asset.kind === "pallet") return hex("#a5835a");
-  if (asset.kind === "forklift") return hex("#e07a2e");
-  if (asset.kind === "tape") return hex("#e9c13b");
-  return hex("#a8b3ab");
-}
-
 function drawCloseUp(index: any, target: any, plan: any, dataDir: string, id: string) {
   const W = 1600, H = 1100;
   const [bx, by, bz] = centerOf(target);
@@ -174,15 +164,7 @@ function drawCloseUp(index: any, target: any, plan: any, dataDir: string, id: st
 
   // Compose the stage again for its geometry, keep meshes near the box.
   const { scene, meta } = composeStage(ROOT_LAYER, { dataDir });
-  const assets = new Map(index.assets.map((a: any) => [a.path, a]));
-  const assetOf = (path: string) => {
-    const parts = path.split("/");
-    for (let i = parts.length; i > 1; i--) {
-      const a = assets.get(parts.slice(0, i).join("/"));
-      if (a) return a;
-    }
-    return null;
-  };
+  const assetOf = assetLookup(index);
   const wanted = new Map<number, any[]>();
   for (const inst of meta.instances) {
     const m = inst.matrix;
@@ -194,15 +176,11 @@ function drawCloseUp(index: any, target: any, plan: any, dataDir: string, id: st
     if (!wanted.has(inst.geometry)) wanted.set(inst.geometry, []);
     wanted.get(inst.geometry)!.push({ inst, asset: a });
   }
-  const meshes: any[] = [];
-  for (const [g, list] of wanted) {
-    const r = scene.read(g, 2_000_000);
-    if (!r) continue;
-    const info = JSON.parse(r);
-    if (info.overBudget) continue;
-    const positions = scene.positions();
-    let indices;
-    try { indices = scene.indices16(); } catch (_) { indices = scene.indices(); }
+  // Draw each mesh as it is read (zero-copy views of WASM memory), then drop it.
+  const R = createRenderer(cam, { highlight: 1, fogStart: 7, fogEnd: 24 });
+  let meshCount = 0;
+  for (const [g, list] of wanted) withMesh(scene, g, (positions, indices, info) => {
+    const draw: any[] = [];
     for (const { inst, asset } of list) {
       // Skip instances whose world box is far from the view.
       const lb = info.bounds, m = inst.matrix;
@@ -213,13 +191,16 @@ function drawCloseUp(index: any, target: any, plan: any, dataDir: string, id: st
         ax = Math.min(ax, wx); ay = Math.min(ay, wy); az = Math.min(az, wz); cx = Math.max(cx, wx); cy = Math.max(cy, wy); cz = Math.max(cz, wz);
       }
       if (ax > bx + R || cx < bx - R || ay > by + R || cy < by - R || az > 7.5) continue;
-      meshes.push({ positions, indices, matrix: m, color: asset?.path === target.path ? hex("#f0a020") : meshColor(asset), id: asset?.path === target.path ? 1 : 0 });
+      draw.push({ matrix: m, color: asset?.path === target.path ? hex("#f0a020") : assetColor(asset), id: asset?.path === target.path ? 1 : 0 });
     }
-  }
+    meshCount += draw.length;
+    if (draw.length) R.drawMesh(positions, indices, draw);
+  }, { maxTriangles: 2_000_000 });
+  scene.finish();
   scene.free();
 
   const c = new Canvas(W, H, [250, 249, 245]);
-  const { triangles, project } = render(c, cam, meshes, { highlight: 1, fogStart: 7, fogEnd: 24 });
+  const { triangles, project } = R.finish(c);
   // Callout on the box.
   const p = project([bx, by, target.aabb[5]]);
   if (p) {
@@ -234,6 +215,6 @@ function drawCloseUp(index: any, target: any, plan: any, dataDir: string, id: st
   }
   c.roundRect(24, 22, 1060, 96, 12, [255, 255, 255], { alpha: 0.9 });
   c.text(44, 34, "The heaviest box in the warehouse", "b34", P.ink);
-  c.text(44, 80, `Rendered from the composed OpenUSD stage in SugarBun: ${meshes.length} mesh instances, ${triangles.toLocaleString("en-US")} triangles`, "r20", P.muted);
-  return { png: encodePNG(c.w, c.h, c.px), meshes: meshes.length, triangles };
+  c.text(44, 80, `Rendered from the composed OpenUSD stage in SugarBun: ${meshCount} mesh instances, ${triangles.toLocaleString("en-US")} triangles`, "r20", P.muted);
+  return { png: encodePNG(c.w, c.h, c.px), meshes: meshCount, triangles };
 }
