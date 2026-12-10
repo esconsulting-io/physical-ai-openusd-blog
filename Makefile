@@ -1,20 +1,19 @@
 # Give a coding agent eyes on a 3D OpenUSD warehouse, with SugarBun.
 #
 #   make sugarbun   build the SugarBun CLI (or set SUGARBUN=/path/to/sugarbun)
-#   make data       download the scene's USD files (~3.4 GB) with curl, no HF CLI
+#   make data       download the scene's USD files (~3.4 GB) via tools/download_data.py
 #   make all        index the scene, then write every image and report to out/
 #
-# Run `make help` for every target.
+# Run `make help` for every target. Prefer the Python downloader directly:
+#   python3 tools/download_data.py scene
 
 SHELL := /bin/sh
 
 # ---- dataset ---------------------------------------------------------------
-HF_REPO  ?= nvidia/PhysicalAI-SimReady-Warehouse-01
-HF_REV   ?= c7fe115cb79c7ddbd0532630d7768b5736b0ecc4
-HF_BASE  ?= https://huggingface.co/datasets/$(HF_REPO)/resolve/$(HF_REV)
 DATA     ?= data/warehouse
 JOBS     ?= 8
 CSV      := physical_ai_simready_warehouse_01.csv
+DOWNLOAD := python3 tools/download_data.py --data $(DATA) --jobs $(JOBS)
 
 # ---- SugarBun --------------------------------------------------------------
 # Until esconsulting-io/sugarbun PR #47 (--allow-write) is merged and released,
@@ -48,29 +47,21 @@ help:
 
 all: stock heaviest route ## index the scene and write every output to out/
 
-# ---- download --------------------------------------------------------------
-data: data-catalog ## download the USD files the warehouse scene needs (~3.4 GB)
-	@echo "Downloading $$(grep -vc '^#' data/manifest.txt) files to $(DATA)/ ($(JOBS) at a time)..."
-	@grep -v '^#' data/manifest.txt | HF_BASE=$(HF_BASE) DATA=$(DATA) \
-	  xargs -P $(JOBS) -I{} sh tools/fetch-one.sh "{}"
-	@$(MAKE) --no-print-directory verify
+# ---- download (stdlib Python; see tools/download_data.py) ------------------
+data: ## download the USD files the warehouse scene needs (~3.4 GB)
+	$(DOWNLOAD) scene
 
 data-catalog: ## download only the asset catalog CSV and dataset README
-	@mkdir -p $(DATA)
-	@HF_BASE=$(HF_BASE) DATA=$(DATA) sh tools/fetch-one.sh $(CSV)
-	@HF_BASE=$(HF_BASE) DATA=$(DATA) sh tools/fetch-one.sh README.md
+	$(DOWNLOAD) catalog
 
 data-full: ## download the whole dataset (8,804 files, ~14.4 GB)
-	@grep -v '^#' data/manifest-full.txt | tr '\n' '\0' | HF_BASE=$(HF_BASE) DATA=$(DATA) \
-	  xargs -0 -P $(JOBS) -I{} sh tools/fetch-one.sh "{}"
+	$(DOWNLOAD) full
 
 verify: ## check every file in data/manifest.txt is present
-	@missing=$$(grep -v '^#' data/manifest.txt | while read -r p; do [ -s "$(DATA)/$$p" ] || echo "$$p"; done); \
-	 if [ -n "$$missing" ]; then echo "$$missing" | head; echo "missing $$(echo "$$missing" | wc -l) files: run make data"; exit 1; \
-	 else echo "ok: all $$(grep -vc '^#' data/manifest.txt) scene files present in $(DATA)/"; fi
+	$(DOWNLOAD) verify
 
 clean-data: ## delete the downloaded dataset
-	rm -r -f -- data/warehouse
+	$(DOWNLOAD) clean
 
 # ---- SugarBun --------------------------------------------------------------
 sugarbun: $(SUGARBUN_LOCAL) ## build SugarBun from the pinned commit (needs git + cargo)
@@ -82,7 +73,7 @@ $(SUGARBUN_LOCAL):
 
 doctor: ## check the tools and data are in place
 	@printf 'sugarbun  '; $(SUGARBUN) --version 2>/dev/null || { echo "missing: make sugarbun"; exit 1; }
-	@printf 'curl      '; curl --version | head -1
+	@printf 'python3   '; python3 --version
 	@printf 'wasm      '; wc -c < bin/usd_wasm_bg.wasm | awk '{print $$1 " bytes"}'
 	@$(MAKE) --no-print-directory verify
 
