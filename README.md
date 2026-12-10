@@ -31,6 +31,12 @@ racks 1.31 m up. A floor map, and a 3D close-up rendered from the USD meshes:
 |---|---|
 | ![Warehouse map](out/warehouse-map.png) | ![Heaviest box](out/heaviest-box.png) |
 
+**A picture of the whole scene from any camera**: all 27,389 mesh instances,
+154 M triangles, rendered in plain JavaScript in about a minute
+(`make snapshot`, camera via `ARGS`).
+
+![Snapshot](out/snapshot.png)
+
 **A stock list**: 5,685 boxes of 134 types, 8,331.7 kg in all
 ([`out/stock-list.md`](out/stock-list.md), plus CSV and JSON, and every box in
 [`out/stock-boxes.csv`](out/stock-boxes.csv)).
@@ -70,7 +76,7 @@ make all
   or `verify` / `clean` as needed. No Hugging Face CLI and no pip packages.
 - `make all` composes the stage once into a cached floor index
   (`out/cache/`, about 2 minutes), then writes everything in `out/`
-  (about 1 more minute).
+  (a few more minutes).
 
 `make help` lists every SugarBun target, and `make doctor` checks your setup.
 `python3 tools/download_data.py -h` lists download options.
@@ -110,6 +116,10 @@ data/warehouse/*.usd ──► scripts/build-index.ts ──► out/cache/wareho
   clearance map, so each route keeps a safety margin around the truck.
 - `lib/png.js`, `lib/raster.js`, `lib/map.js` and `lib/render3d.js` draw maps
   and 3D renders in plain JavaScript and write compressed PNGs.
+- Meshes are read from WASM memory without copying and drawn one at a time,
+  so a full-scene render fits in the same memory as composing the stage
+  (about 3.6 GB). [`docs/wasm-memory.md`](docs/wasm-memory.md) has the
+  measurements and the upstream changes that would lower it further.
 
 Each run states its own sandbox: for example `make route` runs
 `sugarbun run scripts/forklift-route.ts --allow-read=out/cache --allow-write=out`

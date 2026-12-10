@@ -28,10 +28,17 @@ In commands below, `$SUGARBUN` is the binary `make doctor` printed (usually
 |---|---|---|---|
 | what is where, masses, labels, zones, floor obstacles | the index: `loadIndex()` from `lib/index.js` | `--allow-read=out/cache` | < 1 s |
 | one route or a "can it get through" check | the index + `lib/planner.js` / `lib/trip.js` | `--allow-read=out/cache` | seconds to a minute |
-| mesh geometry (3D renders, exact shapes) | `composeStage()` from `lib/stage.js` | `--allow-read=bin,data/warehouse` and `--max-body-mb=256 --memory-mb=8192 --timeout-s=900` | about 1–2 min |
+| mesh geometry (3D renders, exact shapes) | `composeStage()` + `forEachGeometry()` from `lib/stage.js`, `createRenderer()` from `lib/render3d.js` | `--allow-read=bin,data/warehouse` and `--max-body-mb=256 --memory-mb=8192 --timeout-s=900` | about 1 min |
 
 Start from the index unless you really need triangles. The index is described
 in [`resources/scene.md`](resources/scene.md).
+
+**When you do need triangles, stream them.** Read each mesh with
+`forEachGeometry` and draw or measure it inside the callback; never collect
+meshes into an array first. Inside a hot loop, allocate nothing per vertex or
+per triangle (no `[x, y, z]` arrays, no `new Float64Array` per instance).
+Composing costs about 2.7 GB; a full-scene render done this way adds almost
+nothing. Done the other way it needs 8–11 GB. See `docs/wasm-memory.md`.
 
 ## 3. Write the tool
 
@@ -85,6 +92,7 @@ If a tool is worth keeping, move it to `scripts/`, fix its import paths
 | `scripts/stock-list.ts` | what boxes are stocked, by type and zone? | `make stock` |
 | `scripts/heaviest-box.ts` | which box is heaviest? map + 3D close-up | `make heaviest` |
 | `scripts/forklift-route.ts` | safe route to fetch it to the dock, with discarded routes | `make route` |
+| `scripts/snapshot.ts` | a 3D picture of the whole scene from any camera | `make snapshot` |
 
 Pass script arguments through make with `ARGS`, for example
 `make route ARGS='{"marginLoaded":0.8}'`.
