@@ -1,8 +1,13 @@
 # Build plan: OpenUSD warehouse analysis with SugarBun
 
-> **Status (2026-12-09): built.** Milestones M0–M4 are done: `make data` and
+> **Status (2026-12-09): built.** Milestones M0–M4 are done: dataset download and
 > `make all` run end to end (about 3 minutes after the download) and the
 > outputs are committed in `out/`. See [README.md](README.md).
+>
+> **Update (2026-12-10):** dataset download moved from curl/`make data` shell
+> plumbing to stdlib-only `python3 tools/download_data.py` (`scene` /
+> `catalog` / `full` / `verify` / `clean`). Makefile `data*` targets wrap that
+> script; prefer calling the Python CLI directly.
 >
 > Changes from the plan below, found while building:
 > - **Box count is 5,685, not 6,877.** The final rule excludes box sealing tape

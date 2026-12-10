@@ -1,5 +1,5 @@
 # Every file in nvidia/PhysicalAI-SimReady-Warehouse-01 @ c7fe115c (8804 files, 14.4 GB).
-# Used by `make data-full`. One path per line, relative to the dataset root.
+# Used by `python3 tools/download_data.py full`. One path per line, relative to the dataset root.
 .gitattributes
 .thumbs/256x256/physical_ai_simready_warehouse_01.usd.png
 Props/assembly/Pallets_A1/.thumbs/256x256/Pallets_A1.usd.png
