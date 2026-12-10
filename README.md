@@ -97,6 +97,7 @@ Prompts to try:
 - "Which forklift is closest to the Sorting Area? Draw it on the map."
 - "Plan the forklift route again with a 0.8 m margin when loaded."
 - "How many pallets are in the Loading Zone, and how much do they weigh?"
+- "How many alarm clocks are in the warehouse, and in which zones? Draw them on the map."
 
 ## How it works
 
