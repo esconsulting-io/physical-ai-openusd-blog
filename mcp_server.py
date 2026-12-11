@@ -358,6 +358,78 @@ async def execute_js(
 
 
 @mcp.tool
+def make_highlight_box(
+    center: list[float],
+    size: list[float],
+    label: str = "Highlight",
+    color: str = "#ff3b30",
+    primary: bool = True,
+    id: str | None = None,
+    question: str | None = None,
+    answer: str | None = None,
+) -> dict[str, Any]:
+    """Build a 3D highlight box from world-space coordinates in the Orion highlight shape.
+
+    The returned JSON has the same `highlights` shape as the other OpenUSD tools, so the
+    chat can pass it straight to the viewer, which draws the box at `center` with `size`.
+
+    Args:
+        center: [x, y, z] world-space center in metres, matching the index: x and y are the floor, z is height.
+        size: [dx, dy, dz] box dimensions in metres. Each value must be greater than 0.
+        label: Short text shown on the highlight, for example "Heaviest box (50 kg)".
+        color: Hex colour for the box, for example "#ff3b30".
+        primary: True for the main target of the answer, False for secondary highlights.
+        id: Optional short badge label, for example "B1". Defaults to "H1".
+        question: Optional question text echoed in the response.
+        answer: Optional answer text echoed in the response.
+    """
+    if len(center) != 3 or len(size) != 3:
+        raise ValueError("center and size must each have exactly 3 numbers: [x, y, z]")
+    cx, cy, cz = (float(v) for v in center)
+    dx, dy, dz = (float(v) for v in size)
+    if min(dx, dy, dz) <= 0:
+        raise ValueError("size values must be greater than 0")
+
+    half = (dx / 2, dy / 2, dz / 2)
+    aabb = [
+        round(cx - half[0], 3),
+        round(cy - half[1], 3),
+        round(cz - half[2], 3),
+        round(cx + half[0], 3),
+        round(cy + half[1], 3),
+        round(cz + half[2], 3),
+    ]
+    highlight = {
+        "id": id or "H1",
+        "primPath": None,
+        "label": label,
+        "asset": None,
+        "zone": None,
+        "massKg": None,
+        "center": [round(cx, 3), round(cy, 3), round(cz, 3)],
+        "size": [round(dx, 3), round(dy, 3), round(dz, 3)],
+        "aabb": aabb,
+        "color": color,
+        "primary": primary,
+        "shape": "box",
+    }
+    camera = {
+        "target": highlight["center"],
+        "position": [
+            round(cx + 4, 3),
+            round(cy - 4, 3),
+            round(cz + 3, 3),
+        ],
+    }
+    return {
+        "question": question,
+        "answer": answer,
+        "highlights": [highlight],
+        "camera": camera,
+    }
+
+
+@mcp.tool
 async def eval_js(expression: str, timeout_s: float = 30.0) -> dict[str, Any]:
     """Evaluate a quick standalone JavaScript expression in a sandboxed SugarBun Context."""
     try:
