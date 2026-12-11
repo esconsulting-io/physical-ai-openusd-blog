@@ -140,3 +140,22 @@ measured values.
   `lib/font-data.js` ([`lib/fonts/OFL.txt`](lib/fonts/OFL.txt)).
 - **Runtime:** [SugarBun](https://github.com/esconsulting-io/sugarbun).
 - Everything else in this repo: see [`LICENSE`](LICENSE).
+
+### Orion MCP integration
+
+`mcp_server.py` exposes `make_highlight_boxes` for a single batch of up to 20
+world-space boxes. Coordinates are source USD metres: X/Y on the floor, Z up.
+Each box uses the same `make_highlight_box` calculation and rejects non-finite
+coordinates. This keeps one transport call per selection rather than per object.
+
+The server invokes the SugarBun CLI directly; the optional native Python binding
+is not required. Set `SUGARBUN` to a compatible CLI. `execute_js(read_index=False)`
+executes queries on caller-supplied captured records without runtime read grants.
+Arguments are bundled through a temporary entry module instead of command-line
+arguments, so a full warehouse index does not exceed the OS argument limit. Both
+temporary modules are removed after execution, and cancellation kills the worker.
+Write-enabled examples still require the newer CLI with write-grant support.
+
+Orion supplies its **adapted displayed index**, validates selected IDs, converts
+coordinates at its host boundary and checks the returned bounds. It intentionally
+does not overlay original-stage placements that the adapted layout removed.

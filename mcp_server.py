@@ -3,13 +3,15 @@
 
 from __future__ import annotations
 
+import asyncio
+import json
 import os
-import shutil
-import uuid
 from pathlib import Path
+import shutil
+import signal
 from typing import Any
+import uuid
 
-import sugarbun
 from fastmcp import FastMCP
 
 REPO_ROOT = Path(__file__).resolve().parent
@@ -77,7 +79,7 @@ JS_EXAMPLES: dict[str, dict[str, Any]] = {
             "or falls back to `out/heaviest-box.json`."
         ),
         "allow_scene": False,
-        "code": '''import { loadIndex, centerOf } from "../../lib/index.js";
+        "code": """import { loadIndex, centerOf } from "../../lib/index.js";
 import { heaviestBoxes, planTrips } from "../../lib/trip.js";
 import { round } from "../../lib/util.js";
 
@@ -113,7 +115,8 @@ export default function (args: { question?: string } = {}) {
     const primary = highlights.find((h: any) => h.primary) ?? highlights[0];
     return {
       question,
-      answer: `${primary.asset.replace(/_physics$/, "")}, ${primary.massKg} kg (catalog mass). ${highlights.length} placed boxes tie for heaviest.`,
+      answer: `${primary.asset.replace(/_physics$/, "")}, ${primary.massKg} kg (catalog mass). ` +
+        `${highlights.length} placed boxes tie for heaviest.`,
       massSource: "dataset CSV catalog (physical_ai_simready_warehouse_01.csv)",
       highlights,
       camera: primary
@@ -175,15 +178,14 @@ export default function (args: { question?: string } = {}) {
     };
   }
 }
-''',
+""",
     },
     "search_assets": {
         "description": (
-            "Search placed OpenUSD assets by kind, label substring, or zone, and "
-            "return them as Orion highlights."
+            "Search placed OpenUSD assets by kind, label substring, or zone, and return them as Orion highlights."
         ),
         "allow_scene": False,
-        "code": '''import { loadIndex, centerOf } from "../../lib/index.js";
+        "code": """import { loadIndex, centerOf } from "../../lib/index.js";
 import { round } from "../../lib/util.js";
 
 export default function (args: { kind?: string; query?: string; zone?: string; limit?: number } = {}) {
@@ -217,7 +219,7 @@ export default function (args: { kind?: string; query?: string; zone?: string; l
     highlights,
   };
 }
-''',
+""",
     },
     "stage_geometry": {
         "description": (
@@ -225,7 +227,7 @@ export default function (args: { kind?: string; query?: string; zone?: string; l
             "instances directly. Requires `allow_scene=True` and takes ~1 minute."
         ),
         "allow_scene": True,
-        "code": '''import { composeStage } from "../../lib/stage.js";
+        "code": """import { composeStage } from "../../lib/stage.js";
 import { ROOT_LAYER } from "../../lib/index.js";
 
 export default function (args: { prefix?: string } = {}) {
@@ -239,7 +241,7 @@ export default function (args: { prefix?: string } = {}) {
     samplePaths: matching.slice(0, 10).map((inst: any) => inst.path),
   };
 }
-''',
+""",
     },
 }
 
@@ -283,12 +285,8 @@ def get_scene_status() -> dict[str, Any]:
         "indexAvailable": INDEX_FILE.is_file(),
         "indexPath": "out/cache/warehouse-index.json",
         "sceneDataDirExists": (REPO_ROOT / "data" / "warehouse").is_dir(),
-        "precomputedOutputs": sorted(
-            p.name for p in (REPO_ROOT / "out").glob("*.json") if p.is_file()
-        ),
-        "scripts": sorted(
-            p.name for p in (REPO_ROOT / "scripts").glob("*.ts") if p.is_file()
-        ),
+        "precomputedOutputs": sorted(p.name for p in (REPO_ROOT / "out").glob("*.json") if p.is_file()),
+        "scripts": sorted(p.name for p in (REPO_ROOT / "scripts").glob("*.ts") if p.is_file()),
     }
 
 
@@ -300,6 +298,7 @@ async def execute_js(
     allow_write: bool = False,
     timeout_s: float = 120.0,
     memory_mb: int = 4096,
+    read_index: bool = True,
 ) -> dict[str, Any]:
     """Execute a JavaScript/TypeScript tool in the SugarBun sandbox against the OpenUSD warehouse.
 
@@ -313,48 +312,56 @@ async def execute_js(
         allow_write: Grant write access to `out/` (e.g. for writing PNGs or JSON files).
         timeout_s: Execution timeout in seconds (default 120).
         memory_mb: Sandbox memory limit in MiB (default 4096; raised to 8192 when allow_scene=True if lower).
+        read_index: Grant access to the repo index/output helpers. False for caller-supplied captured objects.
     """
     SCRATCH_DIR.mkdir(parents=True, exist_ok=True)
     script_path = SCRATCH_DIR / f"_mcp_{uuid.uuid4().hex}.ts"
     script_path.write_text(code, encoding="utf-8")
 
-    allow_read = [p for p in ("out/cache", "out", "lib") if (REPO_ROOT / p).exists()]
+    allow_read = [p for p in ("out/cache", "out", "lib") if read_index and (REPO_ROOT / p).exists()]
     if allow_scene:
         allow_read.extend(p for p in ("bin", "data/warehouse") if (REPO_ROOT / p).exists())
 
-    effective_memory = max(memory_mb, 8192) if allow_scene else memory_mb
-    max_body_mb = 256 if allow_scene else 64
-
-    prev_cwd = os.getcwd()
-    try:
-        os.chdir(REPO_ROOT)
-        result = await sugarbun.run_async(
-            script_path,
-            allow_read=allow_read,
-            allow_write=["out"] if allow_write else None,
-            args=args,
-            timeout_s=timeout_s,
-            memory_mb=effective_memory,
-            max_body_mb=max_body_mb,
-            max_write_mb=64,
-            cli=_resolve_cli(),
-        )
-        return {
-            "ok": True,
-            "result": result.value,
-            "stderr": result.stderr or None,
-        }
-    except sugarbun.SugarbunError as exc:
-        return {
-            "ok": False,
-            "error": type(exc).__name__,
-            "message": str(exc),
-            "exitCode": getattr(exc, "exit_code", None),
-            "stderr": getattr(exc, "stderr", None),
-        }
-    finally:
-        os.chdir(prev_cwd)
+    cli = _resolve_cli()
+    if cli is None:
         script_path.unlink(missing_ok=True)
+        raise RuntimeError("Set SUGARBUN to the installed SugarBun CLI")
+    entry = script_path.with_suffix(".entry.ts")
+    entry.write_text(
+        f'import run from "./{script_path.name}"; export default function () {{ return run({json.dumps(args)}); }}',
+        encoding="utf-8",
+    )
+    command = [
+        cli,
+        "run",
+        str(entry),
+        f"--memory-mb={max(memory_mb, 8192) if allow_scene else memory_mb}",
+        f"--timeout-s={timeout_s}",
+        f"--max-body-mb={256 if allow_scene else 64}",
+    ]
+    if allow_read:
+        command.append("--allow-read=" + ",".join(allow_read))
+    if allow_write:
+        command.extend(["--allow-write=out", "--max-write-mb=64"])
+    process = None
+    try:
+        process = await asyncio.create_subprocess_exec(
+            *command,
+            cwd=REPO_ROOT,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.PIPE,
+            start_new_session=True,
+        )
+        stdout, stderr = await asyncio.wait_for(process.communicate(), timeout_s + 5)
+        if process.returncode:
+            return {"ok": False, "exitCode": process.returncode, "message": stderr.decode()}
+        return {"ok": True, "result": json.loads(stdout), "stderr": stderr.decode() or None}
+    finally:
+        if process is not None and process.returncode is None:
+            os.killpg(process.pid, signal.SIGKILL)
+            await process.wait()
+        script_path.unlink(missing_ok=True)
+        entry.unlink(missing_ok=True)
 
 
 @mcp.tool
@@ -375,7 +382,8 @@ def make_highlight_box(
 
     Args:
         center: [x, y, z] world-space center in metres, matching the index: x and y are the floor, z is height.
-        size: [dx, dy, dz] box dimensions in metres. Each value must be greater than 0.
+        size: [dx, dy, dz] box dimensions in metres. Values must be nonnegative, with at least one
+            positive extent; planar components retain a zero extent.
         label: Short text shown on the highlight, for example "Heaviest box (50 kg)".
         color: Hex colour for the box, for example "#ff3b30".
         primary: True for the main target of the answer, False for secondary highlights.
@@ -385,10 +393,14 @@ def make_highlight_box(
     """
     if len(center) != 3 or len(size) != 3:
         raise ValueError("center and size must each have exactly 3 numbers: [x, y, z]")
+    import math
+
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in [*center, *size]):
+        raise ValueError("center and size must contain finite numbers")
     cx, cy, cz = (float(v) for v in center)
     dx, dy, dz = (float(v) for v in size)
-    if min(dx, dy, dz) <= 0:
-        raise ValueError("size values must be greater than 0")
+    if min(dx, dy, dz) < 0 or max(dx, dy, dz) == 0:
+        raise ValueError("size values must be nonnegative and describe a nonempty component")
 
     half = (dx / 2, dy / 2, dz / 2)
     aabb = [
@@ -430,19 +442,20 @@ def make_highlight_box(
 
 
 @mcp.tool
+def make_highlight_boxes(objects: list[dict[str, Any]]) -> dict[str, Any]:
+    """Build a single highlight response for up to 20 exact world-space object bounds. Z is height."""
+    if not 1 <= len(objects) <= 20:
+        raise ValueError("Choose between 1 and 20 objects")
+    results = [make_highlight_box(**item) for item in objects]
+    return {"highlights": [r["highlights"][0] for r in results], "camera": results[0]["camera"]}
+
+
+@mcp.tool
 async def eval_js(expression: str, timeout_s: float = 30.0) -> dict[str, Any]:
     """Evaluate a quick standalone JavaScript expression in a sandboxed SugarBun Context."""
-    try:
-        ctx = sugarbun.AsyncContext(timeout_s=timeout_s, cli=_resolve_cli())
-        value = await ctx.eval(expression)
-        return {"ok": True, "result": value}
-    except sugarbun.SugarbunError as exc:
-        return {
-            "ok": False,
-            "error": type(exc).__name__,
-            "message": str(exc),
-            "stderr": getattr(exc, "stderr", None),
-        }
+    return await execute_js(
+        "export default function () { return (" + expression + "); }", timeout_s=timeout_s, memory_mb=128
+    )
 
 
 if __name__ == "__main__":
@@ -456,7 +469,7 @@ if __name__ == "__main__":
     cli_args = parser.parse_args()
 
     if cli_args.transport == "stdio":
-        mcp.run()
+        mcp.run(show_banner=False)
     else:
         mcp.run(
             transport=cli_args.transport,
