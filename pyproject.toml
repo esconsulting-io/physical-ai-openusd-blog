@@ -1,0 +1,19 @@
+[project]
+name = "physical-ai-openusd-blog"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Luke Shulman", email = "lshulman@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "fastmcp>=4.2.8",
+]
+
+[project.scripts]
+physical-ai-openusd-blog = "physical_ai_openusd_blog:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
