@@ -44,15 +44,24 @@ nothing. Done the other way it needs 8–11 GB. See `docs/wasm-memory.md`.
 
 Put one-off tools in `out/scratch/` (gitignored). A tool is a module with a
 default-export function; its JSON-serializable return value is printed on
-stdout. Copy [`resources/example-tool.ts`](resources/example-tool.ts) to start.
+stdout. Copy [`resources/example-tool.ts`](resources/example-tool.ts) to
+`out/scratch/count-kinds.ts` to start.
 
 ```ts
 import { loadIndex, centerOf } from "../../lib/index.js";
 
-export default function (args: { zone?: string } = {}) {
+export default function (args: { kind?: string } = {}) {
   const index = loadIndex();
-  const pallets = index.assets.filter((a) => a.kind === "pallet" && (!args.zone || a.zone === args.zone));
-  return { count: pallets.length, kg: pallets.reduce((s, a) => s + (a.mass ?? 0), 0) };
+  const kind = args.kind ?? "forklift";
+  const hits = index.assets.filter((a) => a.kind === kind);
+  const byZone: Record<string, number> = {};
+  for (const a of hits) byZone[a.zone] = (byZone[a.zone] ?? 0) + 1;
+  return {
+    kind,
+    count: hits.length,
+    byZone,
+    sample: hits.slice(0, 3).map((a) => ({ path: a.path, mass: a.mass, at: centerOf(a) })),
+  };
 }
 ```
 
@@ -63,7 +72,7 @@ or images to `out/` with `writeJson`, `writeText` or `writeFile` from
 ## 4. Run it with the smallest grants
 
 ```bash
-$SUGARBUN run out/scratch/pallets.ts --allow-read=out/cache --allow-write=out --max-body-mb=64 --memory-mb=4096 --args '{"zone":"Loading_Zone"}'
+$SUGARBUN run out/scratch/count-kinds.ts --allow-read=out/cache --allow-write=out --max-body-mb=64 --memory-mb=4096 --args '{"kind":"pallet"}'
 ```
 
 - `--allow-read=PATHS` and `--allow-write=out` are the only file access. There

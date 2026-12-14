@@ -11,6 +11,9 @@ Facts to sanity-check a tool against:
 - 5,685 boxes of 134 types, 8,331.7 kg (catalog masses).
 - 8 forklifts (models A01 0.82 m wide, B01 1.13 m, C01 1.36 m; 2,500–3,000 kg).
 - Heaviest box: 4 × `sm_largecardboardboxe_a03`, 50 kg, on racks 1.31 m up.
+- 6 alarm clocks (`sm_measurement_clock_alarm_a01`): 2 in `Sorting_Area`,
+  4 in `Transporter_Area`. Prefer "how many / where are the alarm clocks"
+  over "show me the alarm clock".
 - Zones (second prim path level): `Loading_Zone`, `Sorting_Area`,
   `Transporter_Area`, `Unloading_Staging_Zone`, `Warehouse_Metro_Racks`.
 
