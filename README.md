@@ -43,8 +43,7 @@ racks 1.31 m up. A floor map, and a 3D close-up rendered from the USD meshes:
 
 ## Quick start
 
-You need `python3` (stdlib only), `git`, and a Rust toolchain (`cargo`) to
-build SugarBun. `make` is optional for the SugarBun tool targets.
+You need `git`, `python3` (stdlib only), and `make`. No Rust toolchain is needed.
 
 ```bash
 git clone https://github.com/esconsulting-io/physical-ai-openusd-blog.git
@@ -66,10 +65,13 @@ python3 tools/download_data.py scene
 make all
 ```
 
-- `make sugarbun` builds SugarBun from
-  [esconsulting-io/sugarbun#47](https://github.com/esconsulting-io/sugarbun/pull/47)
-  (the `--allow-write` grant) at a pinned commit. If you already have a
-  `sugarbun` binary with `--allow-write`, skip this or pass `SUGARBUN=/path/to/sugarbun`.
+- `make sugarbun` downloads the released
+  [SugarBun v0.1.0-rc.4](https://github.com/esconsulting-io/sugarbun/releases/tag/v0.1.0-rc.4)
+  for Apple silicon Macs or Linux x86_64/arm64 and checks its sha256. No Rust
+  toolchain is needed. If you already have sugarbun 0.1.0-rc.4, skip this or
+  pass `SUGARBUN=/path/to/sugarbun`.
+- Linux binaries need `libjavascriptcoregtk-6.0-1` and glibc 2.39 or newer
+  (Ubuntu 24.04 or Debian 13). Intel Macs are not supported.
 - `python3 tools/download_data.py scene` downloads the 960 USD files the scene
   needs (about 3.4 GB), listed in [`data/manifest.txt`](data/manifest.txt).
   Use `catalog` for only the asset CSV, `full` for all 8,804 files (14.4 GB),

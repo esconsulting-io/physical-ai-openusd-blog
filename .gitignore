@@ -2,7 +2,7 @@
 data/warehouse/
 # Derived cache rebuilt by `make index`.
 out/cache/
-# SugarBun checkout/build made by `make sugarbun`.
+# SugarBun release binary downloaded by `make sugarbun`.
 .cache/
 *.part
 __pycache__/
