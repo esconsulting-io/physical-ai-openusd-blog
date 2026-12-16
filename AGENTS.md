@@ -13,7 +13,7 @@ sandboxed JavaScript runtime.
 make doctor
 ```
 
-If it fails: `make sugarbun` builds SugarBun,
+If it fails: `make sugarbun` downloads the released SugarBun,
 `python3 tools/download_data.py scene` downloads the scene (about 3.4 GB),
 and `make index` builds the cached index the tools read.
 
@@ -36,7 +36,7 @@ and `make index` builds the cached index the tools read.
 
 | Path | What |
 |---|---|
-| `Makefile` | SugarBun build and every tool run with its grants |
+| `Makefile` | SugarBun download and every tool run with its grants |
 | `tools/download_data.py` | stdlib-only dataset downloader (`scene` / `catalog` / `full`) |
 | `scripts/` | the sample tools: `build-index`, `stock-list`, `heaviest-box`, `forklift-route`, `snapshot` |
 | `lib/` | shared code: stage loading, catalog, index, planner, drawing, PNG |

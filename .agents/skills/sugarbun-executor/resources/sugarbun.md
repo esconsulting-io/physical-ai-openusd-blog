@@ -1,7 +1,8 @@
 # SugarBun cheat sheet
 
-The version this repo pins: `esconsulting-io/sugarbun` PR #47 (`fe92c14`),
-which adds `--allow-write`. `sugarbun help topics` has the full offline docs.
+The version this repo pins: [SugarBun v0.1.0-rc.4](https://github.com/esconsulting-io/sugarbun/releases/tag/v0.1.0-rc.4).
+`make sugarbun` downloads it to `.cache/sugarbun-0.1.0-rc.4/sugarbun` and checks
+its sha256. `sugarbun help topics` has the full offline docs.
 
 ## Running a tool
 

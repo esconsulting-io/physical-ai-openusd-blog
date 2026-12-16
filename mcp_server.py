@@ -30,13 +30,21 @@ mcp = FastMCP(
 
 
 def _resolve_cli() -> str | None:
-    """Resolve the sugarbun CLI binary, preferring SUGARBUN env or local build."""
+    """Resolve the sugarbun CLI.
+
+    Prefer SUGARBUN, then the downloaded v0.1.0-rc.4 binary, then a leftover
+    source build, then sugarbun on PATH.
+    """
     env_cli = os.environ.get("SUGARBUN")
     if env_cli and Path(env_cli).is_file():
         return env_cli
-    local_cli = REPO_ROOT / ".cache" / "sugarbun" / "target" / "release" / "sugarbun"
-    if local_cli.is_file():
-        return str(local_cli)
+    candidates = (
+        REPO_ROOT / ".cache" / "sugarbun-0.1.0-rc.4" / "sugarbun",
+        REPO_ROOT / ".cache" / "sugarbun" / "target" / "release" / "sugarbun",
+    )
+    for local_cli in candidates:
+        if local_cli.is_file():
+            return str(local_cli)
     return shutil.which("sugarbun")
 
 

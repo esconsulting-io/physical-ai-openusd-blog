@@ -1,6 +1,6 @@
 # Give a coding agent eyes on a 3D OpenUSD warehouse, with SugarBun.
 #
-#   make sugarbun   build the SugarBun CLI (or set SUGARBUN=/path/to/sugarbun)
+#   make sugarbun   download SugarBun v0.1.0-rc.4 (or set SUGARBUN=/path/to/sugarbun)
 #   make data       download the scene's USD files (~3.4 GB) via tools/download_data.py
 #   make all        index the scene, then write every image and report to out/
 #
@@ -16,14 +16,16 @@ CSV      := physical_ai_simready_warehouse_01.csv
 DOWNLOAD := python3 tools/download_data.py --data $(DATA) --jobs $(JOBS)
 
 # ---- SugarBun --------------------------------------------------------------
-# Until esconsulting-io/sugarbun PR #47 (--allow-write) is merged and released,
-# build it from that branch at a pinned commit.
-SUGARBUN_REPO  ?= https://github.com/esconsulting-io/sugarbun.git
-SUGARBUN_REV   ?= fe92c1476a3747625a5890fb36989adfa8ebba19
-SUGARBUN_SRC   := .cache/sugarbun
-SUGARBUN_LOCAL := $(SUGARBUN_SRC)/target/release/sugarbun
-SUGARBUN ?= $(shell if [ -x $(SUGARBUN_LOCAL) ]; then echo $(SUGARBUN_LOCAL); \
-              else command -v sugarbun 2>/dev/null || echo $(SUGARBUN_LOCAL); fi)
+# Pinned prerelease. GitHub's /releases/latest skips prereleases, so the tag
+# URL and sha256 live in tools/install_sugarbun.py. Keep the version here in
+# sync with VERSION in that script.
+SUGARBUN_VERSION := 0.1.0-rc.4
+SUGARBUN_BIN     := .cache/sugarbun-$(SUGARBUN_VERSION)/sugarbun
+# Leftover `cargo build` checkouts still work. There is no source-build target.
+SUGARBUN_SRC_BIN := .cache/sugarbun/target/release/sugarbun
+SUGARBUN ?= $(shell if [ -x $(SUGARBUN_BIN) ]; then echo $(SUGARBUN_BIN); \
+              elif [ -x $(SUGARBUN_SRC_BIN) ]; then echo $(SUGARBUN_SRC_BIN); \
+              else command -v sugarbun 2>/dev/null || echo $(SUGARBUN_BIN); fi)
 
 # Sandbox grants and limits. The scene is large, so these raise SugarBun's
 # defaults (128 MB memory, 30 s, 1 MB bodies). Nothing else is reachable.
@@ -64,15 +66,31 @@ clean-data: ## delete the downloaded dataset
 	$(DOWNLOAD) clean
 
 # ---- SugarBun --------------------------------------------------------------
-sugarbun: $(SUGARBUN_LOCAL) ## build SugarBun from the pinned commit (needs git + cargo)
+sugarbun: $(SUGARBUN_BIN) ## download SugarBun v0.1.0-rc.4 and check its sha256
+	@$(SUGARBUN_BIN) --version || { \
+		if [ "$$(uname -s)" = Linux ]; then \
+			echo "Linux builds need libjavascriptcoregtk-6.0-1 and glibc 2.39 or newer (Ubuntu 24.04 or Debian 13)."; \
+		fi; \
+		exit 1; \
+	}
 
-$(SUGARBUN_LOCAL):
-	@[ -d $(SUGARBUN_SRC)/.git ] || git clone --filter=blob:none $(SUGARBUN_REPO) $(SUGARBUN_SRC)
-	cd $(SUGARBUN_SRC) && git fetch -q origin $(SUGARBUN_REV) && git checkout -q $(SUGARBUN_REV)
-	cd $(SUGARBUN_SRC) && cargo build --locked --release -p sugarbun-cli
+$(SUGARBUN_BIN):
+	python3 tools/install_sugarbun.py
 
 doctor: ## check the tools and data are in place
-	@printf 'sugarbun  '; $(SUGARBUN) --version 2>/dev/null || { echo "missing: make sugarbun"; exit 1; }
+	@printf 'sugarbun  '; \
+	if [ -x "$(SUGARBUN)" ]; then \
+		"$(SUGARBUN)" --version || { \
+			echo "found $(SUGARBUN) but it failed to start."; \
+			if [ "$$(uname -s)" = Linux ]; then \
+				echo "Linux builds need libjavascriptcoregtk-6.0-1 and glibc 2.39 or newer (Ubuntu 24.04 or Debian 13)."; \
+			fi; \
+			exit 1; \
+		}; \
+	else \
+		echo "missing: run make sugarbun to download SugarBun v0.1.0-rc.4"; \
+		exit 1; \
+	fi
 	@printf 'python3   '; python3 --version
 	@printf 'wasm      '; wc -c < bin/usd_wasm_bg.wasm | awk '{print $$1 " bytes"}'
 	@$(MAKE) --no-print-directory verify

@@ -15,12 +15,12 @@ the JSON it returns, and look at the PNG it writes.
 make doctor
 ```
 
-- SugarBun missing: `make sugarbun` (or the user sets `SUGARBUN=/path`).
+- SugarBun missing: `make sugarbun` downloads the released v0.1.0-rc.4 binary (or the user sets `SUGARBUN=/path`).
 - Data missing: `python3 tools/download_data.py scene` (3.4 GB, a few minutes).
 - `out/cache/warehouse-index.json` missing: `make index` (about 2 minutes).
 
 In commands below, `$SUGARBUN` is the binary `make doctor` printed (usually
-`.cache/sugarbun/target/release/sugarbun`).
+`.cache/sugarbun-0.1.0-rc.4/sugarbun`).
 
 ## 2. Pick the cheapest source of truth
 
